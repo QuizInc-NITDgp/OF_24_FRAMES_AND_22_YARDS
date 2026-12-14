@@ -1,15 +1,55 @@
 @import "tailwindcss";
 
-
+:root {
+  --bg-obsidian: #0d0c0b;
+  --bg-card: #161412;
+  --text-ivory: #f3efe6;
+  --text-warm-muted: #a89f90;
+  --accent-sepia-gold: #d4c098;
+  --border-archival: rgba(232, 216, 183, 0.2);
+}
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-obsidian);
+  color: var(--text-ivory);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+@keyframes ribbonDrift {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(0.35deg);
+  }
+}
+
+.ribbon-wave {
+  animation: ribbonDrift 9s ease-in-out infinite;
+}
+
+/* 35mm Celluloid Film Sprocket Strip */
+.film-sprockets {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 8px,
+    #e8dcc4 8px,
+    #9e937d 18px,
+    transparent 18px,
+    transparent 26px
+  );
+}
+
+/* Vintage Monochrome + Subtle Sepia Filter */
+.vintage-media {
+  filter: grayscale(100%) contrast(115%) sepia(16%);
 }
 
 /* ============================================================
-   FREE-TEXT ANSWER INPUT (replaces old multiple-choice options)
+   FREE-TEXT ANSWER INPUT
    ============================================================ */
 
 .answer-input-wrap {
@@ -24,7 +64,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.3);
+  color: rgba(232, 216, 183, 0.45);
 }
 
 .answer-input {
@@ -33,21 +73,22 @@ body {
   padding: 1rem 1.25rem;
   font-size: 1rem;
   font-weight: 500;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f3efe6;
+  background: rgba(243, 239, 230, 0.035);
+  border: 1px solid rgba(232, 216, 183, 0.16);
   outline: none;
-  transition: all 0.2s;
+  transition: all 0.2s ease;
 }
 
 .answer-input::placeholder {
-  color: rgba(255, 255, 255, 0.25);
+  color: rgba(243, 239, 230, 0.28);
 }
 
 .answer-input:focus {
-  border-color: rgba(59, 130, 246, 0.6);
-  background: rgba(59, 130, 246, 0.05);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12), 0 0 20px rgba(59, 130, 246, 0.1);
+  border-color: rgba(232, 216, 183, 0.6);
+  background: rgba(232, 216, 183, 0.06);
+  box-shadow: 0 0 0 3px rgba(232, 216, 183, 0.12),
+    0 0 20px rgba(232, 216, 183, 0.08);
 }
 
 .answer-input:disabled {

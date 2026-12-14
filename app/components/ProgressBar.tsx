@@ -28,16 +28,19 @@ export default function ProgressBar({
       `}</style>
 
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[10px] text-white/30 uppercase tracking-widest flex items-center gap-1.5">
-          <span className="inline-block w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
+        <span className="font-mono text-[10px] text-[#dcd5c7] uppercase tracking-widest flex items-center gap-1.5">
+          <span
+            className="inline-block w-1.5 h-1.5 rounded-full animate-pulse"
+            style={{ background: "#f0c46c" }}
+          />
           Progress
         </span>
 
-        <span className="font-mono text-[10px] text-white/30">
-          <span className="text-[#22c55e] font-bold text-xs">{answered}</span>
-          <span className="text-white/20"> / </span>
-          <span className="text-white/50">{total}</span>
-          <span className="text-white/30 ml-1">answered</span>
+        <span className="font-mono text-[10px] text-[#dcd5c7]">
+          <span className="text-[#9fd4a3] font-bold text-xs">{answered}</span>
+          <span className="text-[#faf7f0]/30"> / </span>
+          <span className="text-[#faf7f0]/80">{total}</span>
+          <span className="text-[#dcd5c7] ml-1">answered</span>
         </span>
       </div>
 
@@ -46,26 +49,26 @@ export default function ProgressBar({
           const isActive = i + 1 === current;
           const isAnswered = answers[i] !== null;
           const isSkipped = answers[i] === null && i + 1 < current;
-          const isFuture = i + 1 > current;
 
           return (
             <div
               key={i}
-              className={`flex-1 rounded-full transition-all duration-300 ${isActive ? "seg-active" : ""
-                }`}
+              className={`flex-1 rounded-full transition-all duration-300 ${
+                isActive ? "seg-active" : ""
+              }`}
               style={{
                 height: isActive ? "6px" : "4px",
                 background: isActive
-                  ? "linear-gradient(90deg, #3b82f6, #ef4444)"
+                  ? "linear-gradient(90deg, #f0c46c, #fff4d6)"
                   : isAnswered
-                    ? "#22c55e" // Green - answered
+                    ? "#9fd4a3" // Soft sage - answered
                     : isSkipped
-                      ? "#ef4444" // Red - skipped
-                      : "rgba(245,197,24,0.45)", // Yellow - not visited
+                      ? "#ff9c8a" // Soft rust - skipped
+                      : "rgba(240, 196, 108, 0.24)", // Faded gold - not visited
                 boxShadow: isAnswered
-                  ? "0 0 8px rgba(34,197,94,0.45)"
+                  ? "0 0 8px rgba(159, 212, 163, 0.4)"
                   : isSkipped
-                    ? "0 0 8px rgba(239,68,68,0.45)"
+                    ? "0 0 8px rgba(255, 156, 138, 0.4)"
                     : "none",
               }}
             />

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import CursorGlow from "@/app/components/Cursorglow";
+import FilmRibbonBackground from "@/app/components/FilmRibbonBackground";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "FIFA WC QUIZ",
-  description: "Organized by QuizInc",
+  title: "OF 24 Frames & 22 Yards | QuizInc",
+  description: "Cinema & Cricket Quiz — Organized by QuizInc",
   icons: {
     icon: "/quizinc.jpg",
   },
@@ -31,7 +32,11 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col"><CursorGlow />{children}</body>
+      <body className="min-h-full flex flex-col bg-[#0d0c0b] text-[#f3efe6] relative">
+        <FilmRibbonBackground />
+        <CursorGlow />
+        <div className="relative z-10 flex-1 flex flex-col">{children}</div>
+      </body>
     </html>
   );
 }

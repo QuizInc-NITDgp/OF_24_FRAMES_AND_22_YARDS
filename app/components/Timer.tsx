@@ -49,22 +49,23 @@ export default function Timer({
   const isWarning = secondsLeft <= 20 && !isUrgent;
   const pct = secondsLeft / durationSeconds;
 
-  // --- ADJUSTED FOR MORE SPACING ---
-  const radius = 26; // Increased radius for a larger ring
+  const radius = 26;
   const circ = 2 * Math.PI * radius;
   const dash = circ * pct;
 
-  const ringColor = isUrgent ? "#ef4444" : isWarning ? "#f59e0b" : "#3b82f6";
-  const textColor = isUrgent ? "#ef4444" : isWarning ? "#f59e0b" : "#ffffff";
-  const glowColor = isUrgent ? "rgba(239,68,68,0.5)" : isWarning ? "rgba(245,158,11,0.4)" : "rgba(59,130,246,0.4)";
+  const ringColor = isUrgent ? "#ff9c8a" : isWarning ? "#f7d58b" : "#f0c46c";
+  const textColor = isUrgent ? "#ff9c8a" : isWarning ? "#f7d58b" : "#faf7f0";
+  const glowColor = isUrgent
+    ? "rgba(255, 156, 138, 0.45)"
+    : isWarning
+      ? "rgba(247, 213, 139, 0.4)"
+      : "rgba(240, 196, 108, 0.35)";
 
   const mm = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
   const ss = String(secondsLeft % 60).padStart(2, "0");
 
   return (
-    // Increased outer padding (p-4) to give spacing around the entire component
     <div className={`flex items-center justify-center p-4 ${isUrgent ? "is-urgent" : ""}`}>
-      {/* Bumped frame size up to 72x72 for a cleaner, spacious look */}
       <div className="relative" style={{ width: 72, height: 72 }}>
         <svg
           className="absolute inset-0"
@@ -72,10 +73,18 @@ export default function Timer({
           height="72"
           style={{ transform: "rotate(-90deg)" }}
         >
-          {/* Centered at cx=36, cy=36 */}
-          <circle cx="36" cy="36" r={radius} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="3" />
           <circle
-            cx="36" cy="36" r={radius}
+            cx="36"
+            cy="36"
+            r={radius}
+            fill="none"
+            stroke="rgba(250, 247, 240, 0.1)"
+            strokeWidth="3"
+          />
+          <circle
+            cx="36"
+            cy="36"
+            r={radius}
             fill="none"
             stroke={ringColor}
             strokeWidth="3"
@@ -85,7 +94,6 @@ export default function Timer({
           />
         </svg>
 
-        {/* Changed inset-3 to inset-0 so the text centers perfectly in the expanded ring */}
         <div
           className="absolute inset-0 flex items-center justify-center text-sm font-mono font-bold tabular-nums leading-none"
           style={{ color: textColor }}

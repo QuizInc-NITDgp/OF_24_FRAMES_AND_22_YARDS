@@ -16,21 +16,21 @@ const SOCIALS = [
       </svg>
     ),
     href: "https://chat.whatsapp.com/GzKPpQmJYFV7ag5sAgwUqS?s=sw&p=a&mlu=1",
-    color: "#25D366",
-    bg: "rgba(37,211,102,0.08)",
-    border: "rgba(37,211,102,0.2)",
+    color: "#9fd4a3",
+    bg: "rgba(250, 247, 240, 0.055)",
+    border: "rgba(250, 247, 240, 0.16)",
   },
   {
     label: "Instagram",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
-        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
       </svg>
     ),
     href: "https://www.instagram.com/quizincnitdgp/",
-    color: "#E1306C",
-    bg: "rgba(225,48,108,0.08)",
-    border: "rgba(225,48,108,0.2)",
+    color: "#f7d58b",
+    bg: "rgba(250, 247, 240, 0.055)",
+    border: "rgba(250, 247, 240, 0.16)",
   },
   {
     label: "Facebook",
@@ -40,9 +40,9 @@ const SOCIALS = [
       </svg>
     ),
     href: "https://www.facebook.com/quizinc.nitd/",
-    color: "#1877F2",
-    bg: "rgba(24,119,242,0.08)",
-    border: "rgba(24,119,242,0.2)",
+    color: "#faf7f0",
+    bg: "rgba(250, 247, 240, 0.055)",
+    border: "rgba(250, 247, 240, 0.16)",
   },
   {
     label: "LinkedIn",
@@ -52,23 +52,36 @@ const SOCIALS = [
       </svg>
     ),
     href: "https://in.linkedin.com/company/quizinc",
-    color: "#0A66C2",
-    bg: "rgba(10,102,194,0.08)",
-    border: "rgba(10,102,194,0.2)",
+    color: "#f0ebe1",
+    bg: "rgba(250, 247, 240, 0.055)",
+    border: "rgba(250, 247, 240, 0.16)",
   },
 ];
 
-function StatCard({ label, value, span }: { label: string; value: string; span?: boolean }) {
+function StatCard({
+  label,
+  value,
+  span,
+}: {
+  label: string;
+  value: string;
+  span?: boolean;
+}) {
   return (
     <div
-      className={`rounded-xl px-5 py-4 flex flex-col gap-1 border transition-all ${span ? "col-span-2" : ""}`}
+      className={`rounded-xl px-5 py-4 flex flex-col gap-1 border transition-all hover:border-[#f0c46c]/40 ${span ? "col-span-2" : ""}`}
       style={{
-        background: "rgba(255,255,255,0.025)",
-        borderColor: "rgba(255,255,255,0.06)",
+        background:
+          "linear-gradient(90deg, rgba(250, 247, 240, 0.065) 0%, rgba(250, 247, 240, 0.025) 100%)",
+        borderColor: "rgba(250, 247, 240, 0.15)",
       }}
     >
-      <span className="text-[10px] uppercase tracking-[0.2em] font-semibold text-white/30">{label}</span>
-      <span className="text-xl font-bold font-mono tracking-wide text-white/90">{value}</span>
+      <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[#f0c46c]">
+        {label}
+      </span>
+      <span className="text-xl font-bold font-mono tracking-wide text-[#faf7f0]">
+        {value}
+      </span>
     </div>
   );
 }
@@ -81,9 +94,15 @@ export default function FinalPage() {
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, async (firebaseUser) => {
-      if (!firebaseUser) { router.replace("/"); return; }
+      if (!firebaseUser) {
+        router.replace("/");
+        return;
+      }
       const data = await getUser(firebaseUser.uid);
-      if (!data?.isAttended) { router.replace("/quiz"); return; }
+      if (!data?.isAttended) {
+        router.replace("/quiz");
+        return;
+      }
       setUser(data);
       setLoading(false);
       setTimeout(() => setConfetti(true), 300);
@@ -98,15 +117,24 @@ export default function FinalPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen flex items-center justify-center" style={{ background: "#06091a" }}>
+      <main className="relative min-h-screen flex items-center justify-center bg-transparent">
         <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
-        <div className="w-9 h-9 rounded-full" style={{ border: "2px solid rgba(255,255,255,0.06)", borderTopColor: "#3b82f6", animation: "spin 0.9s linear infinite" }} />
+        <div
+          className="w-9 h-9 rounded-full"
+          style={{
+            border: "2px solid rgba(250, 247, 240, 0.14)",
+            borderTopColor: "#f0c46c",
+            animation: "spin 0.9s linear infinite",
+          }}
+        />
       </main>
     );
   }
 
   const totalQuestions = user?.answers?.length ?? 20;
-  const answeredCount = user?.answers ? user.answers.filter((a) => a !== null).length : 0;
+  const answeredCount = user?.answers
+    ? user.answers.filter((a) => a !== null).length
+    : 0;
   const skipped = totalQuestions - answeredCount;
 
   const totalSec = Math.round((user?.cumulativeTimeMs ?? 0) / 1000);
@@ -122,15 +150,15 @@ export default function FinalPage() {
           100% { background-position:  200% center; }
         }
         @keyframes panelIn {
-          from { opacity: 0; transform: translateY(18px); }
-          to   { opacity: 1; transform: translateY(0); }
+          from { opacity: 0; transform: translateY(18px) scale(0.99); }
+          to   { opacity: 1; transform: translateY(0) scale(1); }
         }
         @keyframes statIn {
           from { opacity: 0; transform: translateY(8px); }
           to   { opacity: 1; transform: translateY(0); }
         }
         @keyframes confettiFall {
-          0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+          0%   { transform: translateY(-20px) rotate(0deg); opacity: 0.85; }
           100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
         }
         @keyframes socialIn {
@@ -154,59 +182,100 @@ export default function FinalPage() {
           pointer-events: none;
           z-index: 50;
         }
-        .social-btn { transition: transform 0.15s ease, opacity 0.15s ease; }
-        .social-btn:hover { transform: translateY(-2px); opacity: 0.85; }
+        .social-btn {
+          transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+        }
+        .social-btn:hover {
+          transform: translateY(-2px);
+          background: rgba(240, 196, 108, 0.12) !important;
+          border-color: rgba(240, 196, 108, 0.45) !important;
+        }
       `}</style>
 
-      {confetti && Array.from({ length: 24 }).map((_, i) => (
+      {confetti &&
+        Array.from({ length: 24 }).map((_, i) => (
+          <div
+            key={i}
+            className="confetti-piece"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `-${Math.random() * 20}px`,
+              background:
+                i % 3 === 0 ? "#f7d58b" : i % 3 === 1 ? "#faf7f0" : "#d6962e",
+              animationDuration: `${2.2 + Math.random() * 2}s`,
+              animationDelay: `${Math.random() * 0.6}s`,
+              width: `${5 + Math.random() * 5}px`,
+              height: `${5 + Math.random() * 5}px`,
+              borderRadius: Math.random() > 0.5 ? "50%" : "2px",
+              opacity: 0.75,
+            }}
+          />
+        ))}
+
+      <main className="relative min-h-screen flex items-center justify-center overflow-hidden p-4 bg-transparent text-[#faf7f0]">
         <div
-          key={i}
-          className="confetti-piece"
+          className="panel-in relative z-10 w-full max-w-lg rounded-2xl overflow-hidden shadow-2xl"
           style={{
-            left: `${Math.random() * 100}%`,
-            top: `-${Math.random() * 20}px`,
-            background: i % 3 === 0 ? "#3b82f6" : i % 3 === 1 ? "#ef4444" : "#F5C518",
-            animationDuration: `${2.2 + Math.random() * 2}s`,
-            animationDelay: `${Math.random() * 0.6}s`,
-            width: `${5 + Math.random() * 5}px`,
-            height: `${5 + Math.random() * 5}px`,
-            borderRadius: Math.random() > 0.5 ? "50%" : "2px",
-            opacity: 0.85,
+            background:
+              "linear-gradient(145deg, rgba(28, 25, 21, 0.95) 0%, rgba(15, 13, 11, 0.98) 100%)",
+            border: "1px solid rgba(240, 196, 108, 0.32)",
+            backdropFilter: "blur(28px)",
+            boxShadow:
+              "0 0 0 1px rgba(255, 255, 255, 0.05), 0 40px 100px rgba(0, 0, 0, 0.9)",
           }}
-        />
-      ))}
-
-      <main className="relative min-h-screen flex items-center justify-center overflow-hidden p-4">
-        <Image src="/bg.jpg" alt="" fill className="object-cover brightness-[0.18] -z-10" priority />
-        <div className="absolute inset-0 -z-10 opacity-[0.025]"
-          style={{ backgroundImage: "repeating-linear-gradient(0deg,transparent,transparent 60px,rgba(255,255,255,0.8) 60px,rgba(255,255,255,0.8) 61px)" }} />
-        <div className="absolute -left-40 top-1/2 -translate-y-1/2 w-[480px] h-[480px] rounded-full bg-blue-700/10 blur-[110px] -z-10" />
-        <div className="absolute -right-40 top-1/2 -translate-y-1/2 w-[480px] h-[480px] rounded-full bg-red-700/10 blur-[110px] -z-10" />
-
-        <div className="panel-in w-full max-w-lg rounded-2xl overflow-hidden border border-white/[0.06] shadow-2xl"
-          style={{ background: "rgba(7,10,24,0.92)", backdropFilter: "blur(28px)", boxShadow: "0 0 0 1px rgba(255,255,255,0.03), 0 40px 100px rgba(0,0,0,0.85)" }}>
-
-          <div className="h-px" style={{ background: "linear-gradient(90deg,transparent,#3b82f6,#ef4444,transparent)", backgroundSize: "200% 100%", animation: "shimmer 5s linear infinite" }} />
+        >
+          {/* Gold & Ivory Shimmer Bar */}
+          <div
+            className="h-[2.5px]"
+            style={{
+              background:
+                "linear-gradient(90deg, #b87b22 0%, #f7d58b 50%, #b87b22 100%)",
+              backgroundSize: "200% 100%",
+              animation: "shimmer 4.5s linear infinite",
+            }}
+          />
 
           <div className="px-7 md:px-10 pt-8 pb-9 flex flex-col gap-7">
-
             {/* Header row */}
-            <div className="flex items-center justify-between">
-              <Image src="/quizinc.jpg" alt="QuizInc logo" width={85} height={32} className="object-contain opacity-85 bg-transparent" />
+            <div className="flex items-center justify-between gap-2">
+              <Image
+                src="/quizinc.jpg"
+                alt="QuizInc logo"
+                width={85}
+                height={32}
+                className="object-contain bg-transparent rounded-sm"
+              />
+              <span
+                className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-[0.16em]"
+                style={{
+                  background: "rgba(240, 196, 108, 0.14)",
+                  border: "1px solid rgba(240, 196, 108, 0.4)",
+                  color: "#f7d58b",
+                }}
+              >
+                OF24Frames × 22 Yards
+              </span>
             </div>
 
             {/* Hero */}
             <div className="flex flex-col items-center gap-5 w-full">
               <div className="text-center">
-                <h1 className="text-2xl md:text-[1.75rem] font-bold text-white tracking-tight leading-snug">
-                  Nice work, <span style={{
-                    background: "linear-gradient(135deg, #60a5fa, #f87171)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                    backgroundClip: "text",
-                  }}>{firstName}</span>
+                <h1 className="text-2xl md:text-[1.85rem] font-black text-[#faf7f0] tracking-tight leading-snug">
+                  Nice work,{" "}
+                  <span
+                    className="italic font-serif font-semibold"
+                    style={{
+                      background:
+                        "linear-gradient(135deg, #fff0c2 15%, #e5a93c 90%)",
+                      WebkitBackgroundClip: "text",
+                      WebkitTextFillColor: "transparent",
+                      backgroundClip: "text",
+                    }}
+                  >
+                    {firstName}
+                  </span>
                 </h1>
-                <p className="text-white/35 text-[13px] mt-1.5 leading-relaxed">
+                <p className="text-[#dcd5c7] text-[13px] mt-1.5 leading-relaxed">
                   Your answers have been submitted for review.
                 </p>
               </div>
@@ -214,21 +283,35 @@ export default function FinalPage() {
 
             {/* Stats */}
             <div className="grid grid-cols-2 gap-2.5 w-full">
-              <div className="stat-in"><StatCard label="Answered" value={`${answeredCount} / ${totalQuestions}`} /></div>
-              <div className="stat-in"><StatCard label="Skipped" value={`${skipped}`} /></div>
-              <div className="stat-in col-span-2"><StatCard label="Time Taken" value={`${mm}:${ss}`} span /></div>
+              <div className="stat-in">
+                <StatCard
+                  label="Answered"
+                  value={`${answeredCount} / ${totalQuestions}`}
+                />
+              </div>
+              <div className="stat-in">
+                <StatCard label="Skipped" value={`${skipped}`} />
+              </div>
+              <div className="stat-in col-span-2">
+                <StatCard label="Time Taken" value={`${mm}:${ss}`} span />
+              </div>
             </div>
 
             {/* Notice */}
-            <div className="rounded-xl px-5 py-4 border"
-              style={{ background: "rgba(255,255,255,0.015)", borderColor: "rgba(255,255,255,0.05)" }}>
-              <p className="text-white/50 text-[12px] leading-relaxed text-center">
+            <div
+              className="rounded-xl px-5 py-4 border"
+              style={{
+                background: "rgba(250, 247, 240, 0.045)",
+                borderColor: "rgba(250, 247, 240, 0.14)",
+              }}
+            >
+              <p className="text-[#e6dfd1] text-[12px] leading-relaxed text-center">
                 Leaderboard will be announced shortly on our{" "}
                 <a
                   href="https://chat.whatsapp.com/GzKPpQmJYFV7ag5sAgwUqS?s=sw&p=a&mlu=1"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-green-400 font-semibold hover:underline transition-all"
+                  className="text-[#f7d58b] font-semibold underline decoration-[#f0c46c]/55 hover:decoration-[#faf7f0] transition-all"
                 >
                   WhatsApp Group
                 </a>{" "}
@@ -237,7 +320,7 @@ export default function FinalPage() {
                   href="https://www.instagram.com/quizincnitdgp/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-pink-400 font-semibold hover:underline transition-all"
+                  className="text-[#f7d58b] font-semibold underline decoration-[#f0c46c]/55 hover:decoration-[#faf7f0] transition-all"
                 >
                   Instagram Story
                 </a>
@@ -247,9 +330,17 @@ export default function FinalPage() {
 
             {/* Divider */}
             <div className="flex items-center gap-3">
-              <div className="flex-1 h-px" style={{ background: "rgba(255,255,255,0.06)" }} />
-              <span className="text-white/20 text-[10px] font-mono uppercase tracking-widest">Connect With Us</span>
-              <div className="flex-1 h-px" style={{ background: "rgba(255,255,255,0.06)" }} />
+              <div
+                className="flex-1 h-px"
+                style={{ background: "rgba(250, 247, 240, 0.14)" }}
+              />
+              <span className="text-[#f0ebe1] text-[10px] font-mono uppercase tracking-widest">
+                Connect With Us
+              </span>
+              <div
+                className="flex-1 h-px"
+                style={{ background: "rgba(250, 247, 240, 0.14)" }}
+              />
             </div>
 
             {/* Social links */}
@@ -269,31 +360,32 @@ export default function FinalPage() {
                   }}
                 >
                   {s.icon}
-                  <span className="text-[11px] font-bold tracking-wide">{s.label}</span>
+                  <span className="text-[11px] font-bold tracking-wide text-[#faf7f0]">
+                    {s.label}
+                  </span>
                 </a>
               ))}
             </div>
 
             {/* Sign out */}
-             <button
+            <button
               onClick={handleSignOut}
-              className="w-full text-center rounded-xl border text-white/55 hover:text-white/85 text-[11px] font-semibold uppercase tracking-[0.15em] py-3 transition-all cursor-pointer"
+              className="w-full text-center rounded-xl border text-[#ff9c8a] hover:text-[#faf7f0] text-[11px] font-bold uppercase tracking-[0.15em] py-3 transition-all cursor-pointer"
               style={{
-                background: "rgba(239,68,68,0.06)",
-                borderColor: "rgba(239,68,68,0.18)",
+                background: "rgba(255, 156, 138, 0.1)",
+                borderColor: "rgba(255, 156, 138, 0.34)",
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.background = "rgba(239,68,68,0.12)";
-                e.currentTarget.style.borderColor = "rgba(239,68,68,0.3)";
+                e.currentTarget.style.background = "rgba(255, 156, 138, 0.18)";
+                e.currentTarget.style.borderColor = "rgba(255, 156, 138, 0.55)";
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.background = "rgba(239,68,68,0.06)";
-                e.currentTarget.style.borderColor = "rgba(239,68,68,0.18)";
+                e.currentTarget.style.background = "rgba(255, 156, 138, 0.1)";
+                e.currentTarget.style.borderColor = "rgba(255, 156, 138, 0.34)";
               }}
             >
               Sign out
             </button>
-
           </div>
         </div>
       </main>
