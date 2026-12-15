@@ -115,8 +115,8 @@ export default function ProfilePage() {
         <div
           className="w-9 h-9 rounded-full"
           style={{
-            border: "2px solid rgba(250, 247, 240, 0.14)",
-            borderTopColor: "#f0c46c",
+            border: "2px solid rgba(247, 243, 234, 0.14)",
+            borderTopColor: "#f7f3ea",
             animation: "spin 0.9s linear infinite",
           }}
         />
@@ -147,64 +147,62 @@ export default function ProfilePage() {
         .field-in:nth-child(3) { animation-delay: 0.26s; }
         .submit-btn:not(:disabled):hover {
           transform: translateY(-1px);
-          box-shadow: 0 12px 28px rgba(240, 196, 108, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+          box-shadow: 0 12px 28px rgba(247, 243, 234, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
         }
       `}</style>
 
-      <main className="relative min-h-screen flex items-center justify-center overflow-hidden p-4 bg-transparent text-[#faf7f0]">
+      <main className="relative min-h-screen flex items-center justify-center overflow-hidden p-4 bg-transparent text-[#f7f3ea]">
         <div
           className="panel-in relative z-10 w-full max-w-md rounded-2xl overflow-hidden shadow-2xl"
           style={{
             background:
-              "linear-gradient(145deg, rgba(28, 25, 21, 0.95) 0%, rgba(15, 13, 11, 0.98) 100%)",
-            border: "1px solid rgba(240, 196, 108, 0.32)",
+              "linear-gradient(145deg, rgba(24, 24, 22, 0.96) 0%, rgba(11, 11, 10, 0.99) 100%)",
+            border: "1px solid rgba(239, 233, 220, 0.24)",
             backdropFilter: "blur(24px)",
             boxShadow:
-              "0 0 0 1px rgba(255, 255, 255, 0.05), 0 32px 90px rgba(0, 0, 0, 0.88)",
+              "0 0 0 1px rgba(255, 255, 255, 0.05), 0 32px 90px rgba(0, 0, 0, 0.9)",
           }}
         >
-          {/* Gold & Ivory Shimmer Bar */}
+          {/* Archival Monochrome Film Bar */}
           <div
             className="h-[2.5px]"
             style={{
               background:
-                "linear-gradient(90deg, #b87b22 0%, #f7d58b 50%, #b87b22 100%)",
+                "linear-gradient(90deg, #57544d 0%, #f7f3ea 50%, #57544d 100%)",
               backgroundSize: "200% 100%",
               animation: "shimmer 4.5s linear infinite",
             }}
           />
 
           <div className="px-7 md:px-9 pt-8 pb-9 flex flex-col gap-7 min-w-0 overflow-hidden">
-            {/* Header */}
             <div className="flex items-center justify-between gap-2">
               <Image
                 src="/quizinc.jpg"
                 alt="QuizInc logo"
-                width={85}
-                height={32}
-                className="object-contain bg-transparent rounded-sm"
+                width={92}
+                height={34}
+                className="object-contain bg-transparent rounded-sm brightness-110"
               />
               <span
                 className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-[0.16em]"
                 style={{
-                  background: "rgba(240, 196, 108, 0.14)",
-                  border: "1px solid rgba(240, 196, 108, 0.4)",
-                  color: "#f7d58b",
+                  background: "rgba(247, 243, 234, 0.1)",
+                  border: "1px solid rgba(247, 243, 234, 0.32)",
+                  color: "#f7f3ea",
                 }}
               >
                 OF24Frames × 22 Yards
               </span>
             </div>
 
-            {/* Title */}
             <div>
-              <h1 className="text-3xl md:text-4xl font-black tracking-tight text-[#faf7f0] leading-none uppercase">
+              <h1 className="text-3xl md:text-4xl font-black tracking-tight text-[#f7f3ea] leading-none uppercase">
                 SETUP
                 <span
                   className="ml-2 italic font-serif font-semibold tracking-normal text-3xl md:text-[2.4rem] leading-none"
                   style={{
                     background:
-                      "linear-gradient(135deg, #fff0c2 15%, #e5a93c 90%)",
+                      "linear-gradient(135deg, #ffffff 15%, #b8b0a2 90%)",
                     WebkitBackgroundClip: "text",
                     WebkitTextFillColor: "transparent",
                     backgroundClip: "text",
@@ -215,9 +213,8 @@ export default function ProfilePage() {
               </h1>
             </div>
 
-            {/* Phone field */}
             <div className="field-in flex flex-col gap-2">
-              <label className="text-[10px] font-bold tracking-[0.15em] uppercase text-[#f0ebe1]">
+              <label className="text-[10px] font-bold tracking-[0.15em] uppercase text-[#f2ede2]">
                 WhatsApp Number <span className="text-[#ff9c8a]">*</span>
               </label>
 
@@ -232,18 +229,18 @@ export default function ProfilePage() {
                           setPhone("");
                           setCustomCode("");
                         }}
-                        className="w-full rounded-xl pl-3 pr-7 py-3 text-sm font-mono text-[#faf7f0] outline-none focus:ring-1 focus:ring-[#f0c46c]/60 appearance-none cursor-pointer"
+                        className="w-full rounded-xl pl-3 pr-7 py-3 text-sm font-mono text-[#f7f3ea] outline-none focus:ring-1 focus:ring-[#f7f3ea]/60 appearance-none cursor-pointer"
                         style={{
-                          background: "rgba(250, 247, 240, 0.06)",
-                          border: "1px solid rgba(250, 247, 240, 0.16)",
+                          background: "rgba(247, 243, 234, 0.06)",
+                          border: "1px solid rgba(247, 243, 234, 0.16)",
                         }}
                       >
                         {COUNTRY_CODES.map((c) => (
-                          <option key={c.code} value={c.code} style={{ background: "#181512" }}>
+                          <option key={c.code} value={c.code} style={{ background: "#141413" }}>
                             {c.flag} {c.code}
                           </option>
                         ))}
-                        <option value={CUSTOM_CODE_VALUE} style={{ background: "#181512" }}>
+                        <option value={CUSTOM_CODE_VALUE} style={{ background: "#141413" }}>
                           🌐 Other
                         </option>
                       </select>
@@ -257,7 +254,7 @@ export default function ProfilePage() {
                       >
                         <path
                           d="M1 1L5 5L9 1"
-                          stroke="rgba(250,247,240,0.65)"
+                          stroke="rgba(247,243,234,0.65)"
                           strokeWidth="1.5"
                           strokeLinecap="round"
                           strokeLinejoin="round"
@@ -266,7 +263,7 @@ export default function ProfilePage() {
                     </>
                   ) : (
                     <>
-                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#f0c46c] text-sm font-mono pointer-events-none">
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#ded7c9] text-sm font-mono pointer-events-none">
                         +
                       </span>
                       <input
@@ -278,10 +275,10 @@ export default function ProfilePage() {
                           setCustomCode(e.target.value.replace(/\D/g, "").slice(0, 4))
                         }
                         placeholder="code"
-                        className="w-full rounded-xl pl-6 pr-7 py-3 text-sm font-mono text-[#faf7f0] placeholder-[#dcd5c7]/40 outline-none focus:ring-1 focus:ring-[#f0c46c]/60"
+                        className="w-full rounded-xl pl-6 pr-7 py-3 text-sm font-mono text-[#f7f3ea] placeholder-[#ded7c9]/40 outline-none focus:ring-1 focus:ring-[#f7f3ea]/60"
                         style={{
-                          background: "rgba(250, 247, 240, 0.06)",
-                          border: "1px solid rgba(250, 247, 240, 0.16)",
+                          background: "rgba(247, 243, 234, 0.06)",
+                          border: "1px solid rgba(247, 243, 234, 0.16)",
                         }}
                       />
 
@@ -291,7 +288,7 @@ export default function ProfilePage() {
                           setCountryCode("+91");
                           setCustomCode("");
                         }}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#dcd5c7]/70 hover:text-[#faf7f0] transition-colors cursor-pointer"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#ded7c9]/70 hover:text-[#f7f3ea] transition-colors cursor-pointer"
                         aria-label="Back to country list"
                       >
                         <svg width="9" height="9" viewBox="0 0 10 10" fill="none">
@@ -312,31 +309,29 @@ export default function ProfilePage() {
                   placeholder={countryCode === "+91" ? "10-digit number" : "Phone number"}
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="flex-1 min-w-0 rounded-xl px-4 py-3 text-sm text-[#faf7f0] placeholder-[#dcd5c7]/40 outline-none focus:ring-1 focus:ring-[#f0c46c]/60"
+                  className="flex-1 min-w-0 rounded-xl px-4 py-3 text-sm text-[#f7f3ea] placeholder-[#ded7c9]/40 outline-none focus:ring-1 focus:ring-[#f7f3ea]/60"
                   style={{
-                    background: "rgba(250, 247, 240, 0.06)",
-                    border: "1px solid rgba(250, 247, 240, 0.16)",
+                    background: "rgba(247, 243, 234, 0.06)",
+                    border: "1px solid rgba(247, 243, 234, 0.16)",
                   }}
                 />
               </div>
 
-              {/* Privacy note */}
               <div
                 className="flex items-start gap-2 rounded-xl px-3.5 py-2.5"
                 style={{
-                  background: "rgba(250, 247, 240, 0.04)",
-                  border: "1px solid rgba(250, 247, 240, 0.12)",
+                  background: "rgba(247, 243, 234, 0.04)",
+                  border: "1px solid rgba(247, 243, 234, 0.12)",
                 }}
               >
-                <p className="text-[#dcd5c7] text-[10.5px] leading-relaxed">
+                <p className="text-[#ded7c9] text-[10.5px] leading-relaxed">
                   Your number is only used to add you to the WhatsApp group for results and announcements. We will never share or misuse it.
                 </p>
               </div>
             </div>
 
-            {/* College / Organisation field */}
             <div className="field-in flex flex-col gap-2">
-              <label className="text-[10px] font-bold tracking-[0.15em] uppercase text-[#f0ebe1]">
+              <label className="text-[10px] font-bold tracking-[0.15em] uppercase text-[#f2ede2]">
                 College / Organisation <span className="text-[#ff9c8a]">*</span>
               </label>
               <input
@@ -344,68 +339,65 @@ export default function ProfilePage() {
                 placeholder="e.g. NIT DURGAPUR, JU, MCK,..."
                 value={college}
                 onChange={(e) => setCollege(e.target.value)}
-                className="rounded-xl px-4 py-3 text-sm text-[#faf7f0] placeholder-[#dcd5c7]/40 outline-none focus:ring-1 focus:ring-[#f0c46c]/60"
+                className="rounded-xl px-4 py-3 text-sm text-[#f7f3ea] placeholder-[#ded7c9]/40 outline-none focus:ring-1 focus:ring-[#f7f3ea]/60"
                 style={{
-                  background: "rgba(250, 247, 240, 0.06)",
-                  border: "1px solid rgba(250, 247, 240, 0.16)",
+                  background: "rgba(247, 243, 234, 0.06)",
+                  border: "1px solid rgba(247, 243, 234, 0.16)",
                 }}
               />
             </div>
 
-            {/* WhatsApp Group Link Section */}
             <div className="field-in flex flex-col gap-2">
-              <label className="text-[10px] font-bold tracking-[0.15em] uppercase text-[#f0ebe1]">
+              <label className="text-[10px] font-bold tracking-[0.15em] uppercase text-[#f2ede2]">
                 Official Contest Group
               </label>
               <a
                 href="https://chat.whatsapp.com/GzKPpQmJYFV7ag5sAgwUqS?s=sw&p=a&mlu=1"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-xl px-4 py-3 text-sm transition-all duration-200 hover:border-[#f0c46c]/45"
+                className="flex items-center justify-between rounded-xl px-4 py-3 text-sm transition-all duration-200 hover:border-[#f7f3ea]/45"
                 style={{
-                  background: "rgba(250, 247, 240, 0.055)",
-                  border: "1px solid rgba(250, 247, 240, 0.16)",
+                  background: "rgba(247, 243, 234, 0.055)",
+                  border: "1px solid rgba(247, 243, 234, 0.16)",
                 }}
                 onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "rgba(240, 196, 108, 0.1)";
+                  e.currentTarget.style.background = "rgba(247, 243, 234, 0.1)";
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.background = "rgba(250, 247, 240, 0.055)";
+                  e.currentTarget.style.background = "rgba(247, 243, 234, 0.055)";
                 }}
               >
                 <div className="flex flex-col min-w-0">
-                  <span className="font-bold text-[#faf7f0] text-xs">
+                  <span className="font-bold text-[#f7f3ea] text-xs">
                     Join WhatsApp Community
                   </span>
-                  <span className="text-[10.5px] text-[#dcd5c7] truncate">
+                  <span className="text-[10.5px] text-[#ded7c9] truncate">
                     Click to enter official discussion hub
                   </span>
                 </div>
-                <span className="text-[#f7d58b] font-bold ml-2 flex-shrink-0 text-xs">
+                <span className="text-[#f7f3ea] font-bold ml-2 flex-shrink-0 text-xs">
                   JOIN →
                 </span>
               </a>
             </div>
 
-            {/* Error */}
             {error && (
               <p className="text-[#ff9c8a] text-[11px] font-medium text-center leading-relaxed -mt-2">
                 ⚠️ {error}
               </p>
             )}
 
-            {/* Submit */}
             <button
               onClick={handleSubmit}
               disabled={saving}
               className="submit-btn w-full flex items-center justify-center gap-3 font-black text-xs tracking-widest uppercase rounded-xl py-3.5 transition-all duration-200 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
               style={{
                 background:
-                  "linear-gradient(135deg, #fff4d6 0%, #f0c46c 55%, #d6962e 100%)",
-                color: "#14110e",
-                border: "1px solid rgba(255, 244, 214, 0.85)",
+                  "linear-gradient(135deg, #ffffff 0%, #e8e1d3 55%, #c5bdb0 100%)",
+                color: "#111110",
+                border: "1px solid rgba(255, 255, 255, 0.85)",
                 boxShadow:
-                  "0 8px 24px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.75)",
+                  "0 8px 24px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.85)",
               }}
             >
               {saving ? (
@@ -414,8 +406,8 @@ export default function ProfilePage() {
                     style={{
                       width: 15,
                       height: 15,
-                      border: "2px solid rgba(20, 17, 14, 0.25)",
-                      borderTopColor: "#14110e",
+                      border: "2px solid rgba(17, 17, 16, 0.25)",
+                      borderTopColor: "#111110",
                       borderRadius: "50%",
                       animation: "spin 0.8s linear infinite",
                     }}

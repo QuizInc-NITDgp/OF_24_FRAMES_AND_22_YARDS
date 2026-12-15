@@ -440,7 +440,6 @@ export default function QuizPage() {
               "0 0 0 1px rgba(255, 255, 255, 0.05), 0 32px 90px rgba(0, 0, 0, 0.88)",
           }}
         >
-          {/* Gold & Ivory Shimmer Bar */}
           <div
             className="h-[2.5px] w-full"
             style={{
@@ -570,7 +569,6 @@ export default function QuizPage() {
               </div>
             )}
 
-            {/* Free-text answer input */}
             <div key={`input-${cardKey}`} className="w-full flex flex-col gap-2">
               <label
                 htmlFor={`answer-${currentQuestion.id}`}

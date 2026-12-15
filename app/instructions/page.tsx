@@ -2,102 +2,111 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { auth, db } from "@/lib/firebase/config";
+import { auth } from "@/lib/firebase/config";
 import { onAuthStateChanged } from "firebase/auth";
-import { doc, getDoc } from "firebase/firestore";
-import { createUser, getUser } from "@/lib/firestore/user";
+import { createUser, getUser, saveProfile } from "@/lib/firestore/user";
 
-const RULES = [
-  { text: "1. The test consists of 20 questions, with 90 seconds allotted for each question" },
-  { text: "2. Questions may include text, images, or video. Read and watch carefully before answering" },
-  { text: "3. You cannot go back to a previous question once answered or skipped" },
-  { text: "4. Complete the quiz in one sitting. Closing the tab will not save your progress" },
-  { text: "5. In case of a tie, the participant with the lower cumulative time wins" },
-  { text: "6. Switching tabs or minimizing the window is not allowed. If detected, your quiz will be auto-submitted immediately" },
+const COUNTRY_CODES = [
+  { code: "+91", flag: "🇮🇳", name: "India" },
+  { code: "+1", flag: "🇺🇸", name: "USA" },
+  { code: "+44", flag: "🇬🇧", name: "UK" },
+  { code: "+61", flag: "🇦🇺", name: "Australia" },
+  { code: "+971", flag: "🇦🇪", name: "UAE" },
+  { code: "+65", flag: "🇸🇬", name: "Singapore" },
+  { code: "+60", flag: "🇲🇾", name: "Malaysia" },
+  { code: "+880", flag: "🇧🇩", name: "Bangladesh" },
+  { code: "+92", flag: "🇵🇰", name: "Pakistan" },
+  { code: "+94", flag: "🇱🇰", name: "Sri Lanka" },
+  { code: "+977", flag: "🇳🇵", name: "Nepal" },
+  { code: "+49", flag: "🇩🇪", name: "Germany" },
+  { code: "+33", flag: "🇫🇷", name: "France" },
+  { code: "+39", flag: "🇮🇹", name: "Italy" },
+  { code: "+34", flag: "🇪🇸", name: "Spain" },
+  { code: "+55", flag: "🇧🇷", name: "Brazil" },
+  { code: "+81", flag: "🇯🇵", name: "Japan" },
+  { code: "+82", flag: "🇰🇷", name: "South Korea" },
+  { code: "+233", flag: "🇬🇭", name: "Ghana" },
 ];
 
-type WindowStatus = "loading" | "not_started" | "open" | "closed";
+const CUSTOM_CODE_VALUE = "CUSTOM";
 
-export default function InstructionsPage() {
+export default function ProfilePage() {
   const router = useRouter();
-  const [timeLeft, setTimeLeft] = useState("--:--:--");
-  const [windowStatus, setWindowStatus] = useState<WindowStatus>("loading");
+  const [uid, setUid] = useState<string | null>(null);
+  const [countryCode, setCountryCode] = useState("+91");
+  const [customCode, setCustomCode] = useState("");
+  const [phone, setPhone] = useState("");
+  const [college, setCollege] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
   const [checkingAccess, setCheckingAccess] = useState(true);
 
-  // Auth guard
+  const isCustom = countryCode === CUSTOM_CODE_VALUE;
+
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, async (user) => {
       if (!user) {
         router.replace("/");
         return;
       }
+
       await createUser(user.uid, user.displayName || "Anonymous", user.email || "");
       const userData = await getUser(user.uid);
+
       if (userData?.isAttended) {
         router.replace("/final");
         return;
       }
-      if (!userData?.phone) {
-        router.replace("/profile");
+      if (userData?.phone) {
+        router.replace("/instructions");
         return;
       }
+
+      setUid(user.uid);
       setCheckingAccess(false);
     });
     return () => unsub();
   }, [router]);
 
-  // Timer logic
-  useEffect(() => {
-    if (checkingAccess) return;
+  const handleSubmit = async () => {
+    setError("");
 
-    let interval: ReturnType<typeof setInterval>;
+    let resolvedCode = countryCode;
+    if (isCustom) {
+      const digitsOnly = customCode.replace(/\D/g, "");
+      if (digitsOnly.length < 1 || digitsOnly.length > 4) {
+        setError("Please enter a valid country code (e.g. +351).");
+        return;
+      }
+      resolvedCode = `+${digitsOnly}`;
+    }
 
-    const fetchAndStartTimer = async () => {
-      const snap = await getDoc(doc(db, "config", "quizWindow"));
-      if (!snap.exists()) return;
+    const phoneDigits = phone.replace(/\D/g, "");
+    const minDigits = resolvedCode === "+91" ? 10 : 1;
+    const selectedCountry = COUNTRY_CODES.find((c) => c.code === countryCode);
+    if (phoneDigits.length < minDigits) {
+      setError(
+        resolvedCode === "+91"
+          ? "Please enter a valid 10-digit phone number."
+          : `Please enter a valid ${isCustom ? "" : selectedCountry?.name || ""} phone number.`
+      );
+      return;
+    }
+    if (college.trim().length < 2) {
+      setError("Please enter your college or organisation.");
+      return;
+    }
 
-      const data = snap.data();
-      const startTime: Date | null = data.startTime ? data.startTime.toDate() : null;
-      const endTime: Date = data.endTime.toDate();
-
-      interval = setInterval(() => {
-        const now = Date.now();
-        const end = endTime.getTime();
-        const start = startTime ? startTime.getTime() : null;
-
-        if (now > end) {
-          setWindowStatus("closed");
-          setTimeLeft("00:00:00");
-          clearInterval(interval);
-          return;
-        }
-
-        if (start && now < start) {
-          setWindowStatus("not_started");
-          const diff = start - now;
-          const h = Math.floor(diff / 3600000);
-          const m = Math.floor((diff % 3600000) / 60000);
-          const s = Math.floor((diff % 60000) / 1000);
-          setTimeLeft(
-            `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`
-          );
-          return;
-        }
-
-        setWindowStatus("open");
-        const diff = end - now;
-        const h = Math.floor(diff / 3600000);
-        const m = Math.floor((diff % 3600000) / 60000);
-        const s = Math.floor((diff % 60000) / 1000);
-        setTimeLeft(
-          `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`
-        );
-      }, 1000);
-    };
-
-    fetchAndStartTimer();
-    return () => clearInterval(interval);
-  }, [checkingAccess]);
+    setSaving(true);
+    try {
+      await saveProfile(uid!, `${resolvedCode}${phoneDigits}`, college.trim());
+      router.push("/instructions");
+    } catch (e) {
+      console.error(e);
+      setError("Something went wrong. Please try again.");
+      setSaving(false);
+    }
+  };
 
   if (checkingAccess) {
     return (
@@ -115,35 +124,6 @@ export default function InstructionsPage() {
     );
   }
 
-  const statusConfig = {
-    loading: {
-      color: "#f0ebe1",
-      label: "Checking...",
-      bg: "rgba(250, 247, 240, 0.06)",
-      border: "rgba(250, 247, 240, 0.2)",
-    },
-    not_started: {
-      color: "#f7d58b",
-      label: "Quiz goes live in",
-      bg: "rgba(240, 196, 108, 0.12)",
-      border: "rgba(240, 196, 108, 0.36)",
-    },
-    open: {
-      color: "#9fd4a3",
-      label: "Closes in",
-      bg: "rgba(159, 212, 163, 0.12)",
-      border: "rgba(159, 212, 163, 0.35)",
-    },
-    closed: {
-      color: "#ff9c8a",
-      label: "Quiz Closed",
-      bg: "rgba(255, 156, 138, 0.12)",
-      border: "rgba(255, 156, 138, 0.35)",
-    },
-  }[windowStatus];
-
-  const canStart = windowStatus === "open";
-
   return (
     <>
       <style>{`
@@ -155,24 +135,17 @@ export default function InstructionsPage() {
           from { opacity: 0; transform: translateY(20px) scale(0.99); }
           to   { opacity: 1; transform: translateY(0) scale(1); }
         }
-        @keyframes ruleIn {
-          from { opacity: 0; transform: translateX(-12px); }
-          to   { opacity: 1; transform: translateX(0); }
+        @keyframes fieldIn {
+          from { opacity: 0; transform: translateY(10px); }
+          to   { opacity: 1; transform: translateY(0); }
         }
-        @keyframes timerTick {
-          0%,100% { transform: scale(1); }
-          50%     { transform: scale(1.04); }
-        }
-        @keyframes pulse {
-          0%,100% { opacity: 1; }
-          50%     { opacity: 0.45; }
-        }
-        .panel-in  { animation: panelIn 0.5s cubic-bezier(0.22,1,0.36,1) both; }
-        .rule-item { animation: ruleIn 0.4s ease-out both; }
-        ${RULES.map((_, i) => `.rule-item:nth-child(${i + 1}) { animation-delay: ${0.08 + i * 0.06}s; }`).join("\n")}
-        .timer-tick { animation: timerTick 1s ease-in-out infinite; }
-        .pulse-dot  { animation: pulse 1.5s ease-in-out infinite; }
-        .start-btn:not(:disabled):hover {
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .panel-in  { animation: panelIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .field-in  { animation: fieldIn 0.4s ease-out both; }
+        .field-in:nth-child(1) { animation-delay: 0.1s; }
+        .field-in:nth-child(2) { animation-delay: 0.18s; }
+        .field-in:nth-child(3) { animation-delay: 0.26s; }
+        .submit-btn:not(:disabled):hover {
           transform: translateY(-1px);
           box-shadow: 0 12px 28px rgba(240, 196, 108, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
         }
@@ -180,17 +153,16 @@ export default function InstructionsPage() {
 
       <main className="relative min-h-screen flex items-center justify-center overflow-hidden p-4 bg-transparent text-[#faf7f0]">
         <div
-          className="panel-in relative z-10 w-full max-w-3xl rounded-2xl overflow-hidden shadow-2xl"
+          className="panel-in relative z-10 w-full max-w-md rounded-2xl overflow-hidden shadow-2xl"
           style={{
             background:
               "linear-gradient(145deg, rgba(28, 25, 21, 0.95) 0%, rgba(15, 13, 11, 0.98) 100%)",
-            border: "1px solid rgba(240, 196, 108, 0.3)",
-            backdropFilter: "blur(20px)",
+            border: "1px solid rgba(240, 196, 108, 0.32)",
+            backdropFilter: "blur(24px)",
             boxShadow:
               "0 0 0 1px rgba(255, 255, 255, 0.05), 0 32px 90px rgba(0, 0, 0, 0.88)",
           }}
         >
-          {/* Gold & Ivory Shimmer Bar */}
           <div
             className="h-[2.5px]"
             style={{
@@ -201,90 +173,32 @@ export default function InstructionsPage() {
             }}
           />
 
-          <div className="p-7 md:p-9 flex flex-col gap-7">
-            {/* Header row */}
-            <div className="flex items-center justify-between gap-3">
+          <div className="px-7 md:px-9 pt-8 pb-9 flex flex-col gap-7 min-w-0 overflow-hidden">
+            <div className="flex items-center justify-between gap-2">
               <Image
                 src="/quizinc.jpg"
-                alt="QuizInc"
+                alt="QuizInc logo"
                 width={85}
                 height={32}
-                className="object-contain rounded-sm"
+                className="object-contain bg-transparent rounded-sm"
               />
-
-              {/* Status + Countdown badge */}
-              <div
-                className="flex items-center gap-3 rounded-xl px-4 py-2.5 border transition-all"
-                style={{ background: statusConfig.bg, borderColor: statusConfig.border }}
-              >
-                <div className="flex flex-col items-end">
-                  <span
-                    className="text-[9px] font-bold tracking-widest uppercase"
-                    style={{ color: statusConfig.color, opacity: 0.85 }}
-                  >
-                    {statusConfig.label}
-                  </span>
-                  {windowStatus !== "closed" && (
-                    <span
-                      className="font-black text-base leading-tight font-mono timer-tick"
-                      style={{ color: statusConfig.color }}
-                    >
-                      {timeLeft}
-                    </span>
-                  )}
-                  {windowStatus === "closed" && (
-                    <span
-                      className="font-black text-sm leading-tight"
-                      style={{ color: statusConfig.color }}
-                    >
-                      Ended
-                    </span>
-                  )}
-                </div>
-                {windowStatus === "open" && (
-                  <span
-                    className="w-2 h-2 rounded-full pulse-dot"
-                    style={{ background: "#9fd4a3", boxShadow: "0 0 8px #9fd4a3" }}
-                  />
-                )}
-                {windowStatus === "not_started" && (
-                  <span
-                    className="w-2 h-2 rounded-full pulse-dot"
-                    style={{ background: "#f7d58b", boxShadow: "0 0 8px #f7d58b" }}
-                  />
-                )}
-              </div>
-            </div>
-
-            {/* Not started banner */}
-            {windowStatus === "not_started" && (
-              <div
-                className="rounded-xl px-5 py-4 border flex items-start gap-3"
+              <span
+                className="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-[0.16em]"
                 style={{
-                  background: "rgba(240, 196, 108, 0.09)",
-                  borderColor: "rgba(240, 196, 108, 0.32)",
+                  background: "rgba(240, 196, 108, 0.14)",
+                  border: "1px solid rgba(240, 196, 108, 0.4)",
+                  color: "#f7d58b",
                 }}
               >
-                <div>
-                  <p className="text-[#f7d58b] font-bold text-sm">
-                    Quiz hasn&apos;t started yet
-                  </p>
-                  <p className="text-[#e6dfd1] text-xs mt-0.5 leading-relaxed">
-                    The quiz window opens soon. Stay on this page—the button will activate automatically when it begins.
-                  </p>
-                </div>
-              </div>
-            )}
+                OF24Frames × 22 Yards
+              </span>
+            </div>
 
-            {/* Title */}
             <div>
-              <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#f0c46c] font-bold mb-1.5">
-                OF 24 FRAMES &amp; 22 YARDS
-              </p>
               <h1 className="text-3xl md:text-4xl font-black tracking-tight text-[#faf7f0] leading-none uppercase">
-                RULES AND
+                SETUP
                 <span
-                  className="ml-2 italic font-serif font-semibold tracking-normal text-3xl md:text-[2.5rem] leading-none"
+                  className="ml-2 italic font-serif font-semibold tracking-normal text-3xl md:text-[2.4rem] leading-none"
                   style={{
                     background:
                       "linear-gradient(135deg, #fff0c2 15%, #e5a93c 90%)",
@@ -293,56 +207,216 @@ export default function InstructionsPage() {
                     backgroundClip: "text",
                   }}
                 >
-                  REGULATIONS
+                  PROFILE
                 </span>
               </h1>
             </div>
 
-            {/* Rules */}
-            <div className="flex flex-col gap-2.5">
-              {RULES.map((rule, i) => (
-                <div
-                  key={i}
-                  className="rule-item flex items-start gap-3.5 rounded-xl px-4 py-3.5 group transition-all duration-200 hover:border-[#f0c46c]/45"
-                  style={{
-                    background:
-                      "linear-gradient(90deg, rgba(250, 247, 240, 0.065) 0%, rgba(250, 247, 240, 0.025) 100%)",
-                    border: "1px solid rgba(250, 247, 240, 0.14)",
-                  }}
-                >
-                  <p className="text-[#e6dfd1] text-sm leading-relaxed group-hover:text-[#faf7f0] transition-colors">
-                    {rule.text}
-                  </p>
-                </div>
-              ))}
-            </div>
+            <div className="field-in flex flex-col gap-2">
+              <label className="text-[10px] font-bold tracking-[0.15em] uppercase text-[#f0ebe1]">
+                WhatsApp Number <span className="text-[#ff9c8a]">*</span>
+              </label>
 
-            {/* Start Button */}
-            <div className="flex gap-3 mt-1">
-              <button
-                onClick={() => canStart && router.push("/quiz")}
-                disabled={!canStart}
-                className="start-btn flex-[2] py-3.5 rounded-xl font-black text-sm tracking-widest uppercase transition-all duration-200 active:scale-[0.99]"
+              <div className="flex gap-2 min-w-0">
+                <div className="relative flex-shrink-0" style={{ width: "95px" }}>
+                  {!isCustom ? (
+                    <>
+                      <select
+                        value={countryCode}
+                        onChange={(e) => {
+                          setCountryCode(e.target.value);
+                          setPhone("");
+                          setCustomCode("");
+                        }}
+                        className="w-full rounded-xl pl-3 pr-7 py-3 text-sm font-mono text-[#faf7f0] outline-none focus:ring-1 focus:ring-[#f0c46c]/60 appearance-none cursor-pointer"
+                        style={{
+                          background: "rgba(250, 247, 240, 0.06)",
+                          border: "1px solid rgba(250, 247, 240, 0.16)",
+                        }}
+                      >
+                        {COUNTRY_CODES.map((c) => (
+                          <option key={c.code} value={c.code} style={{ background: "#181512" }}>
+                            {c.flag} {c.code}
+                          </option>
+                        ))}
+                        <option value={CUSTOM_CODE_VALUE} style={{ background: "#181512" }}>
+                          🌐 Other
+                        </option>
+                      </select>
+
+                      <svg
+                        width="10"
+                        height="10"
+                        viewBox="0 0 10 6"
+                        fill="none"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                      >
+                        <path
+                          d="M1 1L5 5L9 1"
+                          stroke="rgba(250,247,240,0.65)"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </>
+                  ) : (
+                    <>
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#f0c46c] text-sm font-mono pointer-events-none">
+                        +
+                      </span>
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        autoFocus
+                        value={customCode}
+                        onChange={(e) =>
+                          setCustomCode(e.target.value.replace(/\D/g, "").slice(0, 4))
+                        }
+                        placeholder="code"
+                        className="w-full rounded-xl pl-6 pr-7 py-3 text-sm font-mono text-[#faf7f0] placeholder-[#dcd5c7]/40 outline-none focus:ring-1 focus:ring-[#f0c46c]/60"
+                        style={{
+                          background: "rgba(250, 247, 240, 0.06)",
+                          border: "1px solid rgba(250, 247, 240, 0.16)",
+                        }}
+                      />
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCountryCode("+91");
+                          setCustomCode("");
+                        }}
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#dcd5c7]/70 hover:text-[#faf7f0] transition-colors cursor-pointer"
+                        aria-label="Back to country list"
+                      >
+                        <svg width="9" height="9" viewBox="0 0 10 10" fill="none">
+                          <path
+                            d="M1 1L9 9M9 1L1 9"
+                            stroke="currentColor"
+                            strokeWidth="1.3"
+                            strokeLinecap="round"
+                          />
+                        </svg>
+                      </button>
+                    </>
+                  )}
+                </div>
+
+                <input
+                  type="tel"
+                  placeholder={countryCode === "+91" ? "10-digit number" : "Phone number"}
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className="flex-1 min-w-0 rounded-xl px-4 py-3 text-sm text-[#faf7f0] placeholder-[#dcd5c7]/40 outline-none focus:ring-1 focus:ring-[#f0c46c]/60"
+                  style={{
+                    background: "rgba(250, 247, 240, 0.06)",
+                    border: "1px solid rgba(250, 247, 240, 0.16)",
+                  }}
+                />
+              </div>
+
+              <div
+                className="flex items-start gap-2 rounded-xl px-3.5 py-2.5"
                 style={{
-                  background: canStart
-                    ? "linear-gradient(135deg, #fff4d6 0%, #f0c46c 55%, #d6962e 100%)"
-                    : "rgba(250, 247, 240, 0.05)",
-                  border: canStart
-                    ? "1px solid rgba(255, 244, 214, 0.85)"
-                    : "1px solid rgba(250, 247, 240, 0.12)",
-                  color: canStart ? "#14110e" : "rgba(250, 247, 240, 0.35)",
-                  cursor: canStart ? "pointer" : "not-allowed",
-                  boxShadow: canStart
-                    ? "0 8px 24px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.75)"
-                    : "none",
+                  background: "rgba(250, 247, 240, 0.04)",
+                  border: "1px solid rgba(250, 247, 240, 0.12)",
                 }}
               >
-                {windowStatus === "not_started" && "⏳ Quiz Not Started"}
-                {windowStatus === "open" && "🎬 Roll Camera & Play →"}
-                {windowStatus === "closed" && "Quiz Closed"}
-                {windowStatus === "loading" && "Loading..."}
-              </button>
+                <p className="text-[#dcd5c7] text-[10.5px] leading-relaxed">
+                  Your number is only used to add you to the WhatsApp group for results and announcements. We will never share or misuse it.
+                </p>
+              </div>
             </div>
+
+            <div className="field-in flex flex-col gap-2">
+              <label className="text-[10px] font-bold tracking-[0.15em] uppercase text-[#f0ebe1]">
+                College / Organisation <span className="text-[#ff9c8a]">*</span>
+              </label>
+              <input
+                type="text"
+                placeholder="e.g. NIT DURGAPUR, JU, MCK,..."
+                value={college}
+                onChange={(e) => setCollege(e.target.value)}
+                className="rounded-xl px-4 py-3 text-sm text-[#faf7f0] placeholder-[#dcd5c7]/40 outline-none focus:ring-1 focus:ring-[#f0c46c]/60"
+                style={{
+                  background: "rgba(250, 247, 240, 0.06)",
+                  border: "1px solid rgba(250, 247, 240, 0.16)",
+                }}
+              />
+            </div>
+
+            <div className="field-in flex flex-col gap-2">
+              <label className="text-[10px] font-bold tracking-[0.15em] uppercase text-[#f0ebe1]">
+                Official Contest Group
+              </label>
+              <a
+                href="https://chat.whatsapp.com/GzKPpQmJYFV7ag5sAgwUqS?s=sw&p=a&mlu=1"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between rounded-xl px-4 py-3 text-sm transition-all duration-200 hover:border-[#f0c46c]/45"
+                style={{
+                  background: "rgba(250, 247, 240, 0.055)",
+                  border: "1px solid rgba(250, 247, 240, 0.16)",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = "rgba(240, 196, 108, 0.1)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = "rgba(250, 247, 240, 0.055)";
+                }}
+              >
+                <div className="flex flex-col min-w-0">
+                  <span className="font-bold text-[#faf7f0] text-xs">
+                    Join WhatsApp Community
+                  </span>
+                  <span className="text-[10.5px] text-[#dcd5c7] truncate">
+                    Click to enter official discussion hub
+                  </span>
+                </div>
+                <span className="text-[#f7d58b] font-bold ml-2 flex-shrink-0 text-xs">
+                  JOIN →
+                </span>
+              </a>
+            </div>
+
+            {error && (
+              <p className="text-[#ff9c8a] text-[11px] font-medium text-center leading-relaxed -mt-2">
+                ⚠️ {error}
+              </p>
+            )}
+
+            <button
+              onClick={handleSubmit}
+              disabled={saving}
+              className="submit-btn w-full flex items-center justify-center gap-3 font-black text-xs tracking-widest uppercase rounded-xl py-3.5 transition-all duration-200 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+              style={{
+                background:
+                  "linear-gradient(135deg, #fff4d6 0%, #f0c46c 55%, #d6962e 100%)",
+                color: "#14110e",
+                border: "1px solid rgba(255, 244, 214, 0.85)",
+                boxShadow:
+                  "0 8px 24px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.75)",
+              }}
+            >
+              {saving ? (
+                <>
+                  <div
+                    style={{
+                      width: 15,
+                      height: 15,
+                      border: "2px solid rgba(20, 17, 14, 0.25)",
+                      borderTopColor: "#14110e",
+                      borderRadius: "50%",
+                      animation: "spin 0.8s linear infinite",
+                    }}
+                  />
+                  Saving...
+                </>
+              ) : (
+                "Continue to Quiz →"
+              )}
+            </button>
           </div>
         </div>
       </main>

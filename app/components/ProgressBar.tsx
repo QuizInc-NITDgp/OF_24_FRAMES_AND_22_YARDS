@@ -61,10 +61,10 @@ export default function ProgressBar({
                 background: isActive
                   ? "linear-gradient(90deg, #f0c46c, #fff4d6)"
                   : isAnswered
-                    ? "#9fd4a3" // Soft sage - answered
+                    ? "#9fd4a3"
                     : isSkipped
-                      ? "#ff9c8a" // Soft rust - skipped
-                      : "rgba(240, 196, 108, 0.24)", // Faded gold - not visited
+                      ? "#ff9c8a"
+                      : "rgba(240, 196, 108, 0.24)",
                 boxShadow: isAnswered
                   ? "0 0 8px rgba(159, 212, 163, 0.4)"
                   : isSkipped

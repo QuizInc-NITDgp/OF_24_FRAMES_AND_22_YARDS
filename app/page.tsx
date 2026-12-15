@@ -77,9 +77,9 @@ export default function LoginPage() {
         position="top-center"
         toastOptions={{
           style: {
-            background: "#1a1714",
-            color: "#faf7f0",
-            border: "1px solid rgba(240, 196, 108, 0.45)",
+            background: "#161615",
+            color: "#f7f3ea",
+            border: "1px solid rgba(239, 233, 220, 0.35)",
             fontSize: "13px",
             fontWeight: "600",
           },
@@ -109,78 +109,67 @@ export default function LoginPage() {
 
         .cta-btn:not(:disabled):hover {
           transform: translateY(-1px);
-          box-shadow: 0 12px 28px rgba(240, 196, 108, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.65) !important;
+          box-shadow: 0 12px 28px rgba(247, 243, 234, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
         }
       `}</style>
 
-      <main className="relative min-h-screen flex items-center justify-center overflow-hidden p-4 bg-transparent text-[#faf7f0]">
+      <main className="relative min-h-screen flex items-center justify-center overflow-hidden p-4 bg-transparent text-[#f7f3ea]">
         <div
-          className="panel-in relative z-10 flex flex-col md:flex-row max-w-3xl w-full rounded-2xl overflow-hidden shadow-2xl"
+          className="panel-in relative z-10 flex flex-col md:flex-row md:items-stretch max-w-3xl w-full rounded-2xl overflow-hidden shadow-2xl"
           style={{
             background:
-              "linear-gradient(145deg, rgba(28, 25, 21, 0.95) 0%, rgba(15, 13, 11, 0.98) 100%)",
-            border: "1px solid rgba(240, 196, 108, 0.32)",
+              "linear-gradient(145deg, rgba(24, 24, 22, 0.96) 0%, rgba(11, 11, 10, 0.99) 100%)",
+            border: "1px solid rgba(239, 233, 220, 0.24)",
             backdropFilter: "blur(20px)",
             boxShadow:
-              "0 0 0 1px rgba(255, 255, 255, 0.05), 0 32px 90px rgba(0, 0, 0, 0.88)",
+              "0 0 0 1px rgba(255, 255, 255, 0.05), 0 32px 90px rgba(0, 0, 0, 0.9)",
           }}
         >
-          {/* Crisp Gold & Warm Ivory Top Foil Bar */}
+          {/* Archival Monochrome Film Bar */}
           <div
             className="absolute top-0 left-0 right-0 h-[2.5px] z-20"
             style={{
               background:
-                "linear-gradient(90deg, #b87b22 0%, #f7d58b 50%, #b87b22 100%)",
+                "linear-gradient(90deg, #57544d 0%, #f7f3ea 50%, #57544d 100%)",
               backgroundSize: "200% 100%",
               animation: "shimmer 4.5s linear infinite",
             }}
           />
 
-          {/* Left Column: 35mm Filmstrip Frame */}
-          <div className="relative w-full md:flex-1 md:min-h-[470px] bg-[#0b0a09] flex">
-            <div className="w-3.5 flex-shrink-0 border-r border-white/10 px-0.5 py-2">
-              <div className="w-full h-full film-sprockets opacity-90" />
-            </div>
-
-            <div className="relative flex-1 min-h-[260px] md:min-h-full overflow-hidden">
-              <Image
-                src="/of24.png"
-                alt="OF 24 Frames and 22 Yards"
-                width={800}
-                height={1200}
-                className="w-full h-auto md:absolute md:inset-0 md:h-full md:object-cover contrast-115 opacity-95"
-                priority
-              />
-              <div
-                className="hidden md:block absolute inset-0 pointer-events-none"
-                style={{
-                  background:
-                    "linear-gradient(to right, rgba(10,10,9,0.05), rgba(15,13,11,0.45))",
-                }}
-              />
-            </div>
-
-            <div className="w-3.5 flex-shrink-0 border-l border-white/10 px-0.5 py-2">
-              <div className="w-full h-full film-sprockets opacity-90" />
-            </div>
+          {/* Left Column: Clean Square Poster matching /of24.png with subtle fade */}
+          <div className="relative w-full md:w-[48%] aspect-square bg-[#090908] overflow-hidden flex-shrink-0 border-b md:border-b-0 md:border-r border-white/10">
+            <Image
+              src="/24.jpeg"
+              alt="OF 24 Frames and 22 Yards"
+              fill
+              className="object-cover opacity-90"
+              priority
+            />
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  "linear-gradient(to right, rgba(9, 9, 8, 0.28) 0%, rgba(9, 9, 8, 0.04) 45%, rgba(11, 11, 10, 0.42) 100%), linear-gradient(to bottom, rgba(9, 9, 8, 0.22) 0%, transparent 25%, transparent 75%, rgba(9, 9, 8, 0.35) 100%)",
+              }}
+            />
           </div>
 
-          {/* Right Column: High-Contrast Editorial Content */}
-          <div className="flex-1 flex flex-col justify-center gap-6 p-7 md:p-9">
+          {/* Right Column: Sketch-Matched Ink & Newsprint Content */}
+          <div className="flex-1 flex flex-col justify-center gap-5 p-6 md:p-8">
             <div className="flex items-center justify-between gap-2">
               <Image
                 src="/quizinc.jpg"
                 alt="QuizInc logo"
-                width={85}
-                height={32}
-                className="object-contain rounded-sm"
+                width={92}
+                height={34}
+                className="object-contain rounded-sm brightness-110"
               />
               <span
                 className="px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-[0.16em]"
                 style={{
-                  background: "rgba(240, 196, 108, 0.14)",
-                  border: "1px solid rgba(240, 196, 108, 0.42)",
-                  color: "#f7d58b",
+                  background: "rgba(247, 243, 234, 0.1)",
+                  border: "1px solid rgba(247, 243, 234, 0.32)",
+                  color: "#f7f3ea",
                 }}
               >
                 QUIZINC PRESENTS
@@ -188,17 +177,17 @@ export default function LoginPage() {
             </div>
 
             <div>
-              <h1 className="text-3xl md:text-[2.15rem] font-black tracking-tight text-[#faf7f0] leading-[1.04] uppercase">
+              <h1 className="text-3xl md:text-[2.15rem] font-black tracking-tight text-[#f7f3ea] leading-[1.04] uppercase">
                 OF 24 FRAMES
                 <span className="block mt-1.5">
-                  <span className="text-[#d6cec0] font-bold text-xl md:text-2xl mr-2">
+                  <span className="text-[#c8c0b2] font-bold text-xl md:text-2xl mr-2">
                     &amp;
                   </span>
                   <span
                     className="italic font-serif font-semibold tracking-normal text-3xl md:text-[2.25rem]"
                     style={{
                       background:
-                        "linear-gradient(135deg, #fff0c2 15%, #e5a93c 90%)",
+                        "linear-gradient(135deg, #ffffff 15%, #b8b0a2 90%)",
                       WebkitBackgroundClip: "text",
                       WebkitTextFillColor: "transparent",
                       backgroundClip: "text",
@@ -208,7 +197,7 @@ export default function LoginPage() {
                   </span>
                 </span>
               </h1>
-              <p className="text-[#dcd5c7] text-[14px] mt-3 font-normal leading-relaxed">
+              <p className="text-[#ded7c9] text-[14px] mt-3 font-normal leading-relaxed">
                 Where timeless cinema meets classic cricket. Step into the arena, lock your answers, and claim your spot in the finals.
               </p>
             </div>
@@ -221,22 +210,22 @@ export default function LoginPage() {
               ].map((text, i) => (
                 <div
                   key={i}
-                  className="login-item flex items-center gap-3 rounded-xl px-3.5 py-2.5 transition-all duration-200 hover:border-[#f0c46c]/45"
+                  className="login-item flex items-center gap-3 rounded-xl px-3.5 py-2.5 transition-all duration-200 hover:border-[#f7f3ea]/45"
                   style={{
                     background:
-                      "linear-gradient(90deg, rgba(250, 247, 240, 0.07) 0%, rgba(250, 247, 240, 0.025) 100%)",
-                    border: "1px solid rgba(250, 247, 240, 0.14)",
+                      "linear-gradient(90deg, rgba(247, 243, 234, 0.075) 0%, rgba(247, 243, 234, 0.025) 100%)",
+                    border: "1px solid rgba(247, 243, 234, 0.15)",
                   }}
                 >
                   <span
                     className="w-2 h-2 rounded-full inline-block flex-shrink-0"
                     style={{
                       background:
-                        "linear-gradient(135deg, #fff0c2 0%, #e5a93c 100%)",
-                      boxShadow: "0 0 8px rgba(229, 169, 60, 0.65)",
+                        "linear-gradient(135deg, #ffffff 0%, #b8b0a2 100%)",
+                      boxShadow: "0 0 8px rgba(247, 243, 234, 0.45)",
                     }}
                   />
-                  <p className="text-[#f0ebe1] text-xs font-medium tracking-wide">
+                  <p className="text-[#f2ede2] text-xs font-medium tracking-wide">
                     {text}
                   </p>
                 </div>
@@ -250,11 +239,11 @@ export default function LoginPage() {
                 className="cta-btn w-full flex items-center justify-center gap-3 font-black text-xs tracking-widest uppercase rounded-full py-3.5 transition-all duration-200 active:scale-[0.99] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                 style={{
                   background:
-                    "linear-gradient(135deg, #fff4d6 0%, #f0c46c 55%, #d6962e 100%)",
-                  color: "#14110e",
-                  border: "1px solid rgba(255, 244, 214, 0.85)",
+                    "linear-gradient(135deg, #ffffff 0%, #e8e1d3 55%, #c5bdb0 100%)",
+                  color: "#111110",
+                  border: "1px solid rgba(255, 255, 255, 0.85)",
                   boxShadow:
-                    "0 8px 24px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.75)",
+                    "0 8px 24px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.85)",
                 }}
               >
                 {isSigningIn ? (
@@ -263,8 +252,8 @@ export default function LoginPage() {
                       style={{
                         width: 16,
                         height: 16,
-                        border: "2px solid rgba(20, 17, 14, 0.25)",
-                        borderTopColor: "#14110e",
+                        border: "2px solid rgba(17, 17, 16, 0.25)",
+                        borderTopColor: "#111110",
                         borderRadius: "50%",
                         animation: "spin 0.8s linear infinite",
                       }}

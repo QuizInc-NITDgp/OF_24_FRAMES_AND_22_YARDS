@@ -224,7 +224,6 @@ export default function FinalPage() {
               "0 0 0 1px rgba(255, 255, 255, 0.05), 0 40px 100px rgba(0, 0, 0, 0.9)",
           }}
         >
-          {/* Gold & Ivory Shimmer Bar */}
           <div
             className="h-[2.5px]"
             style={{
@@ -236,7 +235,6 @@ export default function FinalPage() {
           />
 
           <div className="px-7 md:px-10 pt-8 pb-9 flex flex-col gap-7">
-            {/* Header row */}
             <div className="flex items-center justify-between gap-2">
               <Image
                 src="/quizinc.jpg"
@@ -257,7 +255,6 @@ export default function FinalPage() {
               </span>
             </div>
 
-            {/* Hero */}
             <div className="flex flex-col items-center gap-5 w-full">
               <div className="text-center">
                 <h1 className="text-2xl md:text-[1.85rem] font-black text-[#faf7f0] tracking-tight leading-snug">
@@ -281,7 +278,6 @@ export default function FinalPage() {
               </div>
             </div>
 
-            {/* Stats */}
             <div className="grid grid-cols-2 gap-2.5 w-full">
               <div className="stat-in">
                 <StatCard
@@ -297,7 +293,6 @@ export default function FinalPage() {
               </div>
             </div>
 
-            {/* Notice */}
             <div
               className="rounded-xl px-5 py-4 border"
               style={{
@@ -328,7 +323,6 @@ export default function FinalPage() {
               </p>
             </div>
 
-            {/* Divider */}
             <div className="flex items-center gap-3">
               <div
                 className="flex-1 h-px"
@@ -343,7 +337,6 @@ export default function FinalPage() {
               />
             </div>
 
-            {/* Social links */}
             <div className="grid grid-cols-2 gap-2.5">
               {SOCIALS.map((s, i) => (
                 <a
@@ -367,7 +360,6 @@ export default function FinalPage() {
               ))}
             </div>
 
-            {/* Sign out */}
             <button
               onClick={handleSignOut}
               className="w-full text-center rounded-xl border text-[#ff9c8a] hover:text-[#faf7f0] text-[11px] font-bold uppercase tracking-[0.15em] py-3 transition-all cursor-pointer"
