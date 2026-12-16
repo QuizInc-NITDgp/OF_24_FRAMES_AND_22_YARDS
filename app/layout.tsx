@@ -32,7 +32,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#0d0c0b] text-[#f3efe6] relative">
+      <body className="min-h-full flex flex-col bg-[#09090b] text-[#f5f2eb] relative selection:bg-[#f59e0b] selection:text-[#09090b]">
         <FilmRibbonBackground />
         <CursorGlow />
         <div className="relative z-10 flex-1 flex flex-col">{children}</div>

@@ -1,16 +1,21 @@
 "use client";
+
 import Image from "next/image";
 import { auth } from "@/lib/firebase/config";
 import { GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import { createUser, getUser } from "@/lib/firestore/user";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import toast, { Toaster } from "react-hot-toast";
+import gsap from "gsap";
 
 export default function LoginPage() {
   const router = useRouter();
   const [isSigningIn, setIsSigningIn] = useState(false);
   const [popupBlocked, setPopupBlocked] = useState(false);
+
+  const rootRef = useRef<HTMLDivElement>(null);
+  const posterRef = useRef<HTMLDivElement>(null);
 
   const handleGoogleSignIn = async () => {
     setIsSigningIn(true);
@@ -51,7 +56,6 @@ export default function LoginPage() {
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, async (user) => {
       if (!user) return;
-
       await createUser(user.uid, user.displayName || "Anonymous", user.email || "");
       const userData = await getUser(user.uid);
 
@@ -69,231 +73,189 @@ export default function LoginPage() {
       setTimeout(() => router.push("/instructions"), 1500);
     });
     return () => unsub();
+  }, [router]);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+      tl.from(".login-card", {
+        y: 22,
+        opacity: 0,
+        duration: 0.65,
+      })
+        .from(
+          ".hero-line",
+          { y: 18, opacity: 0, duration: 0.5, stagger: 0.08 },
+          "-=0.35"
+        )
+        .from(
+          ".poster-frame",
+          { scale: 0.94, opacity: 0, duration: 0.65 },
+          "-=0.5"
+        );
+    }, rootRef);
+
+    return () => ctx.revert();
   }, []);
 
+  const handlePosterMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!posterRef.current) return;
+    const rect = posterRef.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    gsap.to(posterRef.current, {
+      rotateY: x * 12,
+      rotateX: -y * 12,
+      duration: 0.4,
+      ease: "power2.out",
+      transformPerspective: 900,
+    });
+  };
+
+  const handlePosterLeave = () => {
+    if (!posterRef.current) return;
+    gsap.to(posterRef.current, {
+      rotateY: 0,
+      rotateX: 0,
+      duration: 0.6,
+      ease: "elastic.out(1, 0.5)",
+    });
+  };
+
   return (
-    <>
+    <div ref={rootRef} className="relative min-h-screen flex flex-col justify-between overflow-hidden">
       <Toaster
         position="top-center"
         toastOptions={{
           style: {
-            background: "#161615",
-            color: "#f7f3ea",
-            border: "1px solid rgba(239, 233, 220, 0.35)",
+            background: "#121215",
+            color: "#f5f2eb",
+            border: "1px solid rgba(245, 158, 11, 0.45)",
             fontSize: "13px",
             fontWeight: "600",
           },
           duration: 3000,
         }}
       />
-      <style>{`
-        @keyframes shimmer {
-          0%   { background-position: -200% center; }
-          100% { background-position:  200% center; }
-        }
-        @keyframes panelIn {
-          from { opacity: 0; transform: translateY(20px) scale(0.99); }
-          to   { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        @keyframes itemIn {
-          from { opacity: 0; transform: translateX(-12px); }
-          to   { opacity: 1; transform: translateX(0); }
-        }
-        @keyframes spin { to { transform: rotate(360deg); } }
 
-        .panel-in   { animation: panelIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
-        .login-item { animation: itemIn 0.4s ease-out both; }
-        .login-item:nth-child(1) { animation-delay: 0.1s; }
-        .login-item:nth-child(2) { animation-delay: 0.17s; }
-        .login-item:nth-child(3) { animation-delay: 0.24s; }
+      {/* Top Header (Matches Instructions Page) */}
+      <header className="relative z-20 w-full max-w-6xl mx-auto px-6 md:px-10 pt-6 pb-4 flex items-center justify-between border-b border-[#f5f2eb]/10">
+        <div className="flex items-center gap-3">
+          <Image
+            src="/quizinc.jpg"
+            alt="QuizInc"
+            width={86}
+            height={32}
+            className="object-contain rounded-sm"
+          />
+          <span className="hidden sm:inline-block h-4 w-px bg-[#f5f2eb]/20" />
+          <span className="hidden sm:inline-block font-mono text-[11px] tracking-[0.22em] text-[#f5f2eb]/55 uppercase">
+            NIT DURGAPUR
+          </span>
+        </div>
 
-        .cta-btn:not(:disabled):hover {
-          transform: translateY(-1px);
-          box-shadow: 0 12px 28px rgba(247, 243, 234, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
-        }
-      `}</style>
+        <span className="font-mono text-[11px] tracking-[0.22em] text-[#f59e0b] uppercase">
+          QUIZINC PRESENTS
+        </span>
+      </header>
 
-      <main className="relative min-h-screen flex items-center justify-center overflow-hidden p-4 bg-transparent text-[#f7f3ea]">
-        <div
-          className="panel-in relative z-10 flex flex-col md:flex-row md:items-stretch max-w-3xl w-full rounded-2xl overflow-hidden shadow-2xl"
-          style={{
-            background:
-              "linear-gradient(145deg, rgba(24, 24, 22, 0.96) 0%, rgba(11, 11, 10, 0.99) 100%)",
-            border: "1px solid rgba(239, 233, 220, 0.24)",
-            backdropFilter: "blur(20px)",
-            boxShadow:
-              "0 0 0 1px rgba(255, 255, 255, 0.05), 0 32px 90px rgba(0, 0, 0, 0.9)",
-          }}
-        >
-          {/* Archival Monochrome Film Bar */}
+      {/* Main Stage Container */}
+      <main className="relative z-10 flex-1 w-full max-w-6xl mx-auto px-6 md:px-10 py-8 flex items-center">
+        <div className="login-card w-full rounded-2xl overflow-hidden border border-[#f5f2eb]/15 bg-[#121215] shadow-[0_28px_80px_rgba(0,0,0,0.85)]">
+          {/* Matching Clapperboard Top Strip */}
           <div
-            className="absolute top-0 left-0 right-0 h-[2.5px] z-20"
+            className="h-5 w-full"
             style={{
-              background:
-                "linear-gradient(90deg, #57544d 0%, #f7f3ea 50%, #57544d 100%)",
-              backgroundSize: "200% 100%",
-              animation: "shimmer 4.5s linear infinite",
+              backgroundImage:
+                "repeating-linear-gradient(-45deg, #f5f2eb 0px, #f5f2eb 18px, #121215 18px, #121215 36px)",
             }}
           />
 
-          {/* Left Column: Clean Square Poster matching /of24.png with subtle fade */}
-          <div className="relative w-full md:w-[48%] aspect-square bg-[#090908] overflow-hidden flex-shrink-0 border-b md:border-b-0 md:border-r border-white/10">
-            <Image
-              src="/24.jpeg"
-              alt="OF 24 Frames and 22 Yards"
-              fill
-              className="object-cover opacity-90"
-              priority
-            />
-            <div
-              className="absolute inset-0 pointer-events-none"
-              style={{
-                background:
-                  "linear-gradient(to right, rgba(9, 9, 8, 0.28) 0%, rgba(9, 9, 8, 0.04) 45%, rgba(11, 11, 10, 0.42) 100%), linear-gradient(to bottom, rgba(9, 9, 8, 0.22) 0%, transparent 25%, transparent 75%, rgba(9, 9, 8, 0.35) 100%)",
-              }}
-            />
-          </div>
-
-          {/* Right Column: Sketch-Matched Ink & Newsprint Content */}
-          <div className="flex-1 flex flex-col justify-center gap-5 p-6 md:p-8">
-            <div className="flex items-center justify-between gap-2">
-              <Image
-                src="/quizinc.jpg"
-                alt="QuizInc logo"
-                width={92}
-                height={34}
-                className="object-contain rounded-sm brightness-110"
-              />
-              <span
-                className="px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-[0.16em]"
-                style={{
-                  background: "rgba(247, 243, 234, 0.1)",
-                  border: "1px solid rgba(247, 243, 234, 0.32)",
-                  color: "#f7f3ea",
-                }}
-              >
-                QUIZINC PRESENTS
-              </span>
-            </div>
-
-            <div>
-              <h1 className="text-3xl md:text-[2.15rem] font-black tracking-tight text-[#f7f3ea] leading-[1.04] uppercase">
-                OF 24 FRAMES
-                <span className="block mt-1.5">
-                  <span className="text-[#c8c0b2] font-bold text-xl md:text-2xl mr-2">
-                    &amp;
-                  </span>
-                  <span
-                    className="italic font-serif font-semibold tracking-normal text-3xl md:text-[2.25rem]"
-                    style={{
-                      background:
-                        "linear-gradient(135deg, #ffffff 15%, #b8b0a2 90%)",
-                      WebkitBackgroundClip: "text",
-                      WebkitTextFillColor: "transparent",
-                      backgroundClip: "text",
-                    }}
-                  >
-                    22 Yards
-                  </span>
-                </span>
-              </h1>
-              <p className="text-[#ded7c9] text-[14px] mt-3 font-normal leading-relaxed">
-                Where timeless cinema meets classic cricket. Step into the arena, lock your answers, and claim your spot in the finals.
+          <div className="p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Left 7 Cols */}
+            <div className="lg:col-span-7 flex flex-col gap-5">
+              <p className="hero-line font-mono text-[11px] font-bold tracking-[0.25em] text-[#f59e0b] uppercase">
+                CINEMA × CRICKET QUIZ
               </p>
-            </div>
 
-            <div className="flex flex-col gap-2.5">
-              {[
-                "Cult cinema stills, frames & directors",
-                "Iconic 22-yard spells, knocks & trivia",
-                "Rapid-fire rounds & live standings",
-              ].map((text, i) => (
-                <div
-                  key={i}
-                  className="login-item flex items-center gap-3 rounded-xl px-3.5 py-2.5 transition-all duration-200 hover:border-[#f7f3ea]/45"
+              <div className="space-y-1">
+  <h1 className="hero-line text-4xl sm:text-6xl font-black tracking-tight text-[#f5f2eb] leading-[0.98] uppercase">
+    OF 24 FRAMES
+  </h1>
+  <div className="hero-line flex items-baseline gap-3">
+    <span className="text-4xl sm:text-6xl font-black tracking-tight leading-[0.98] text-[#f5f2eb]/40">
+      &amp;
+    </span>
+    <span className="text-4xl sm:text-6xl font-black tracking-tight leading-[0.98] text-[#f59e0b] uppercase">
+      22 YARDS
+    </span>
+  </div>
+</div>
+
+
+              <p className="hero-line text-sm sm:text-base text-[#d6d3cb] max-w-xl leading-relaxed">
+                From cult camera angles to last-ball chases on the 22 yards. Decode iconic frames, trace legendary spells, and race the shot clock to the finals.
+              </p>
+
+              <div className="hero-line pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
+                <button
+                  onClick={handleGoogleSignIn}
+                  disabled={isSigningIn}
+                  className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-black text-xs sm:text-sm tracking-[0.2em] uppercase text-[#09090b] transition-transform duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer disabled:opacity-60"
                   style={{
-                    background:
-                      "linear-gradient(90deg, rgba(247, 243, 234, 0.075) 0%, rgba(247, 243, 234, 0.025) 100%)",
-                    border: "1px solid rgba(247, 243, 234, 0.15)",
+                    background: "linear-gradient(135deg, #fef3c7 0%, #f59e0b 55%, #d97706 100%)",
+                    boxShadow: "0 14px 36px rgba(245, 158, 11, 0.25)",
                   }}
                 >
-                  <span
-                    className="w-2 h-2 rounded-full inline-block flex-shrink-0"
-                    style={{
-                      background:
-                        "linear-gradient(135deg, #ffffff 0%, #b8b0a2 100%)",
-                      boxShadow: "0 0 8px rgba(247, 243, 234, 0.45)",
-                    }}
-                  />
-                  <p className="text-[#f2ede2] text-xs font-medium tracking-wide">
-                    {text}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex flex-col gap-3 mt-1">
-              <button
-                onClick={handleGoogleSignIn}
-                disabled={isSigningIn}
-                className="cta-btn w-full flex items-center justify-center gap-3 font-black text-xs tracking-widest uppercase rounded-full py-3.5 transition-all duration-200 active:scale-[0.99] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
-                style={{
-                  background:
-                    "linear-gradient(135deg, #ffffff 0%, #e8e1d3 55%, #c5bdb0 100%)",
-                  color: "#111110",
-                  border: "1px solid rgba(255, 255, 255, 0.85)",
-                  boxShadow:
-                    "0 8px 24px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.85)",
-                }}
-              >
-                {isSigningIn ? (
-                  <>
-                    <div
-                      style={{
-                        width: 16,
-                        height: 16,
-                        border: "2px solid rgba(17, 17, 16, 0.25)",
-                        borderTopColor: "#111110",
-                        borderRadius: "50%",
-                        animation: "spin 0.8s linear infinite",
-                      }}
-                    />
-                    Signing in...
-                  </>
-                ) : (
-                  <>
-                    <svg width="16" height="16" viewBox="0 0 48 48">
-                      <path
-                        fill="#EA4335"
-                        d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
-                      />
-                      <path
-                        fill="#4285F4"
-                        d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
-                      />
-                      <path
-                        fill="#FBBC05"
-                        d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"
-                      />
-                      <path
-                        fill="#34A853"
-                        d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.35-8.16 2.35-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
-                      />
-                    </svg>
-                    Sign in with Google
-                  </>
-                )}
-              </button>
+                  {isSigningIn ? (
+                    <>
+                      <span className="w-4 h-4 border-2 border-[#09090b]/30 border-t-[#09090b] rounded-full animate-spin" />
+                      Entering Arena...
+                    </>
+                  ) : (
+                    <>
+                      <svg width="18" height="18" viewBox="0 0 48 48">
+                        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+                        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+                        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+                        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.35-8.16 2.35-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+                      </svg>
+                      Continue with Google
+                    </>
+                  )}
+                </button>
+              </div>
 
               {popupBlocked && (
-                <p className="text-[#ff9c8a] text-[11px] text-center leading-relaxed font-medium">
-                  ⚠️ Popup was blocked. Please click the popup icon in your address bar and allow popups for this site, then try again.
+                <p className="text-[#fda4af] text-xs font-medium">
+                  ⚠️ Popup was blocked. Allow popups in your browser address bar and try again.
                 </p>
               )}
+            </div>
+
+            {/* Right 5 Cols: Poster */}
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <div
+                ref={posterRef}
+                onMouseMove={handlePosterMove}
+                onMouseLeave={handlePosterLeave}
+                className="poster-frame relative w-full max-w-[380px] aspect-square rounded-2xl p-2 bg-[#09090b] border border-[#f5f2eb]/15 shadow-2xl cursor-pointer"
+              >
+                <div className="relative w-full h-full rounded-xl overflow-hidden">
+                  <Image
+                    src="/of24.png"
+                    alt="OF 24 Frames and 22 Yards"
+                    fill
+                    className="object-cover"
+                    priority
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </main>
-    </>
+    </div>
   );
 }

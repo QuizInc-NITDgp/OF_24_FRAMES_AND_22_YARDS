@@ -28,19 +28,16 @@ export default function ProgressBar({
       `}</style>
 
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[10px] text-[#dcd5c7] uppercase tracking-widest flex items-center gap-1.5">
-          <span
-            className="inline-block w-1.5 h-1.5 rounded-full animate-pulse"
-            style={{ background: "#f0c46c" }}
-          />
+        <span className="font-mono text-[10px] text-[#f5f2eb]/70 uppercase tracking-widest flex items-center gap-1.5">
+          <span className="inline-block w-1.5 h-1.5 rounded-full animate-pulse bg-[#f59e0b]" />
           Progress
         </span>
 
-        <span className="font-mono text-[10px] text-[#dcd5c7]">
-          <span className="text-[#9fd4a3] font-bold text-xs">{answered}</span>
-          <span className="text-[#faf7f0]/30"> / </span>
-          <span className="text-[#faf7f0]/80">{total}</span>
-          <span className="text-[#dcd5c7] ml-1">answered</span>
+        <span className="font-mono text-[10px] text-[#f5f2eb]/70">
+          <span className="text-[#f59e0b] font-bold text-xs">{answered}</span>
+          <span className="text-[#f5f2eb]/30"> / </span>
+          <span className="text-[#f5f2eb]/85">{total}</span>
+          <span className="text-[#f5f2eb]/65 ml-1">answered</span>
         </span>
       </div>
 
@@ -59,16 +56,16 @@ export default function ProgressBar({
               style={{
                 height: isActive ? "6px" : "4px",
                 background: isActive
-                  ? "linear-gradient(90deg, #f0c46c, #fff4d6)"
+                  ? "linear-gradient(90deg, #f59e0b, #fef3c7)"
                   : isAnswered
-                    ? "#9fd4a3"
+                    ? "#f59e0b"
                     : isSkipped
-                      ? "#ff9c8a"
-                      : "rgba(240, 196, 108, 0.24)",
+                      ? "#fb7185"
+                      : "rgba(245, 242, 235, 0.16)",
                 boxShadow: isAnswered
-                  ? "0 0 8px rgba(159, 212, 163, 0.4)"
+                  ? "0 0 8px rgba(245, 158, 11, 0.35)"
                   : isSkipped
-                    ? "0 0 8px rgba(255, 156, 138, 0.4)"
+                    ? "0 0 8px rgba(251, 113, 133, 0.35)"
                     : "none",
               }}
             />

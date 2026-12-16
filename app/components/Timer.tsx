@@ -53,13 +53,13 @@ export default function Timer({
   const circ = 2 * Math.PI * radius;
   const dash = circ * pct;
 
-  const ringColor = isUrgent ? "#ff9c8a" : isWarning ? "#f7d58b" : "#f0c46c";
-  const textColor = isUrgent ? "#ff9c8a" : isWarning ? "#f7d58b" : "#faf7f0";
+  const ringColor = isUrgent ? "#fb7185" : isWarning ? "#fbbf24" : "#f59e0b";
+  const textColor = isUrgent ? "#fb7185" : isWarning ? "#fbbf24" : "#f5f2eb";
   const glowColor = isUrgent
-    ? "rgba(255, 156, 138, 0.45)"
+    ? "rgba(251, 113, 133, 0.4)"
     : isWarning
-      ? "rgba(247, 213, 139, 0.4)"
-      : "rgba(240, 196, 108, 0.35)";
+      ? "rgba(251, 191, 36, 0.35)"
+      : "rgba(245, 158, 11, 0.35)";
 
   const mm = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
   const ss = String(secondsLeft % 60).padStart(2, "0");
@@ -78,7 +78,7 @@ export default function Timer({
             cy="36"
             r={radius}
             fill="none"
-            stroke="rgba(250, 247, 240, 0.1)"
+            stroke="rgba(245, 242, 235, 0.12)"
             strokeWidth="3"
           />
           <circle
