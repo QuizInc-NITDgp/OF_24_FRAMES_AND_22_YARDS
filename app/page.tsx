@@ -12,6 +12,9 @@ import {
 import { createUser, getUser } from "@/lib/firestore/user";
 import gsap from "gsap";
 
+const POPUP_BLOCKED_MESSAGE =
+  "⚠️ Popup was blocked. Please click the popup icon in your address bar and allow popups for this site, turn off your ad blocker or VPN if any, then try again.";
+
 const GOLD_BTN = {
   background: "linear-gradient(135deg, #fef3c7 0%, #f59e0b 55%, #d97706 100%)",
   boxShadow: "0 14px 36px rgba(245, 158, 11, 0.25)",
@@ -86,9 +89,18 @@ export default function HomePage() {
       if (userData?.isAttended) return router.push("/final");
       if (userData?.phone) return router.push("/instructions");
       router.push("/profile");
-    } catch (err) {
+    } catch (err: unknown) {
       console.error(err);
-      setError("Sign-in failed. Please try again.");
+      const firebaseError = err as { code?: string; message?: string };
+      const isPopupBlocked =
+        firebaseError?.code === "auth/popup-blocked" ||
+        firebaseError?.message?.toLowerCase().includes("popup");
+
+      setError(
+        isPopupBlocked
+          ? POPUP_BLOCKED_MESSAGE
+          : "Sign-in failed. Please try again."
+      );
       setSigningIn(false);
     }
   };
@@ -188,7 +200,7 @@ export default function HomePage() {
 
                 {error && (
                   <p className="text-[#fda4af] text-xs font-medium">
-                    ⚠️ {error}
+                    {error}
                   </p>
                 )}
               </div>
