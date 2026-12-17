@@ -119,11 +119,16 @@ export default function QuizPage() {
   useEffect(() => {
     if (quizState !== "active" || !stageRef.current) return;
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".frame-stage",
-        { y: 18, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }
-      );
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.set(".clapper-top", { rotate: 0, transformOrigin: "left bottom" })
+        .to(".clapper-top", { rotate: -22, duration: 0.24, ease: "power2.out" })
+        .to(".clapper-top", { rotate: 0, duration: 0.32, ease: "bounce.out" })
+        .fromTo(
+          ".frame-stage",
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.38 },
+          "-=0.2"
+        );
     }, stageRef);
     return () => ctx.revert();
   }, [currentIdx, quizState]);
@@ -271,7 +276,6 @@ export default function QuizPage() {
 
   return (
     <div ref={stageRef} className="relative min-h-screen flex flex-col justify-between">
-      {/* Tab-Switch Anti-Cheat Modal */}
       {tabWarning && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
           <div className="max-w-md w-full rounded-2xl overflow-hidden bg-[#121215] border border-[#e11d48]">
@@ -305,7 +309,6 @@ export default function QuizPage() {
         </div>
       )}
 
-      {/* Top Header */}
       <header className="w-full max-w-6xl mx-auto px-6 md:px-10 pt-5 pb-4 flex items-center justify-between gap-4 border-b border-[#f5f2eb]/10">
         <Image src="/quizinc.jpg" alt="QuizInc" width={86} height={32} className="object-contain rounded-sm" />
 
@@ -328,24 +331,21 @@ export default function QuizPage() {
         </div>
       </header>
 
-      {/* Mobile Progress Bar */}
       <div className="md:hidden px-6 pt-3">
         <ProgressBar current={currentIdx + 1} total={questions.length} answers={answers} />
       </div>
 
-      {/* Main Slate Stage */}
       <main className="flex-1 w-full max-w-6xl mx-auto px-6 md:px-10 py-8 flex flex-col justify-center">
-        <div className="frame-stage rounded-2xl overflow-hidden border border-[#f5f2eb]/15 bg-[#121215]/95">
+        <div className="rounded-2xl overflow-visible border border-[#f5f2eb]/15 bg-[#121215]/95">
           <div
-            className="h-5 w-full"
+            className="clapper-top h-5 w-full rounded-t-2xl"
             style={{
               backgroundImage:
                 "repeating-linear-gradient(-45deg, #f5f2eb 0px, #f5f2eb 18px, #121215 18px, #121215 36px)",
             }}
           />
 
-          <div className="p-6 md:p-8 flex flex-col gap-5 text-left">
-            {/* 1. Question */}
+          <div className="frame-stage p-6 md:p-8 flex flex-col gap-5 text-left">
             <div className="flex flex-col gap-1.5">
               <p className="font-mono text-[11px] font-bold tracking-[0.25em] text-[#f59e0b] uppercase">
                 QUESTION {String(currentIdx + 1).padStart(2, "0")} OF {String(questions.length).padStart(2, "0")}
@@ -355,7 +355,6 @@ export default function QuizPage() {
               </h1>
             </div>
 
-            {/* 2. Media Clue */}
             {hasMedia && (
               <div className="p-4 sm:p-5 rounded-2xl bg-[#121215] border border-[#f5f2eb]/12 flex flex-col gap-3">
                 <span className="text-sm font-black text-[#f5f2eb]">
@@ -382,7 +381,6 @@ export default function QuizPage() {
               </div>
             )}
 
-            {/* 3. Answer */}
             <div className="p-4 sm:p-5 rounded-2xl bg-[#121215] border border-[#f5f2eb]/12 flex flex-col gap-3">
               <div className="flex items-center justify-between gap-2">
                 <label
@@ -418,7 +416,6 @@ export default function QuizPage() {
               </p>
             </div>
 
-            {/* Bottom Action Bar Inside Slate Container */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-5 border-t border-[#f5f2eb]/10">
               <button
                 onClick={handleSkip}

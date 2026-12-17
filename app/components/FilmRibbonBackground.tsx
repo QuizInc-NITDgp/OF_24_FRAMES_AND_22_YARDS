@@ -5,7 +5,7 @@ import gsap from "gsap";
 
 function FilmStripTrack({
   className,
-  frameCount = 28,
+  frameCount = 24,
 }: {
   className?: string;
   frameCount?: number;
@@ -14,37 +14,48 @@ function FilmStripTrack({
     <div
       className={`flex items-center select-none will-change-transform ${className ?? ""}`}
     >
-      {Array.from({ length: frameCount * 2 }).map((_, i) => (
-        <div
-          key={i}
-          className="relative flex-shrink-0 w-32 h-20 bg-[#111114] border-y border-r border-[#f5f2eb]/15 flex flex-col justify-between py-1.5 px-2"
-        >
-          <div className="flex justify-between px-0.5">
-            {Array.from({ length: 5 }).map((__, s) => (
-              <span
-                key={s}
-                className="w-2 h-1.5 rounded-[1px] bg-[#08080a] border border-[#f5f2eb]/20"
-              />
-            ))}
-          </div>
+      {Array.from({ length: frameCount * 2 }).map((_, i) => {
+        const frameNum = (i % frameCount) + 1;
+        return (
+          <div
+            key={i}
+            className="relative flex-shrink-0 w-36 h-24 bg-[#111113] border-y border-[#f5f2eb]/20 flex flex-col justify-between py-1 px-1"
+          >
+            {/* Top sprocket rail + edge markings */}
+            <div className="flex items-center justify-between px-1">
+              <div className="flex gap-2.5">
+                {Array.from({ length: 4 }).map((__, s) => (
+                  <span
+                    key={s}
+                    className="w-3.5 h-2 rounded-[1px] bg-[#060608] border border-[#f5f2eb]/15"
+                  />
+                ))}
+              </div>
+              <span className="font-mono text-[6px] tracking-[0.2em] text-[#f5f2eb]/35 uppercase">
+                {frameNum % 2 === 0 ? "35MM" : "500T"}
+              </span>
+            </div>
 
-          <div className="w-full h-11 rounded-[2px] border border-[#f5f2eb]/10 bg-[#09090c]/80 flex items-center justify-between px-2">
-            <span className="font-mono text-[8px] tracking-widest text-[#f5f2eb]/30">
-              {String((i % frameCount) + 1).padStart(2, "0")}
-            </span>
-            <span className="w-1 h-1 rounded-full bg-[#f59e0b]/35" />
-          </div>
+            {/* Exposure frame */}
+            <div className="w-full h-[52px] bg-[#070709] border border-[#f5f2eb]/10" />
 
-          <div className="flex justify-between px-0.5">
-            {Array.from({ length: 5 }).map((__, s) => (
-              <span
-                key={s}
-                className="w-2 h-1.5 rounded-[1px] bg-[#08080a] border border-[#f5f2eb]/20"
-              />
-            ))}
+            {/* Bottom sprocket rail + frame number */}
+            <div className="flex items-center justify-between px-1">
+              <span className="font-mono text-[7px] tracking-widest text-[#f5f2eb]/40">
+                {String(frameNum).padStart(2, "0")}A
+              </span>
+              <div className="flex gap-2.5">
+                {Array.from({ length: 4 }).map((__, s) => (
+                  <span
+                    key={s}
+                    className="w-3.5 h-2 rounded-[1px] bg-[#060608] border border-[#f5f2eb]/15"
+                  />
+                ))}
+              </div>
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
@@ -56,7 +67,7 @@ export default function FilmRibbonBackground() {
     const ctx = gsap.context(() => {
       gsap.to(".ribbon-top", {
         xPercent: -50,
-        duration: 38,
+        duration: 42,
         repeat: -1,
         ease: "none",
       });
@@ -66,7 +77,7 @@ export default function FilmRibbonBackground() {
         { xPercent: -50 },
         {
           xPercent: 0,
-          duration: 44,
+          duration: 48,
           repeat: -1,
           ease: "none",
         }
@@ -79,31 +90,31 @@ export default function FilmRibbonBackground() {
   return (
     <div
       ref={bgRef}
-      className="fixed inset-0 pointer-events-none overflow-hidden bg-[#08080a]"
+      className="fixed inset-0 pointer-events-none overflow-hidden bg-[#060608]"
       style={{ zIndex: 0 }}
     >
-      {/* Top diagonal ribbon */}
+      {/* Top diagonal film strip */}
       <div
-        className="absolute -left-[25%] top-[8%] w-[160%] opacity-35"
+        className="absolute -left-[25%] top-[8%] w-[160%] opacity-60"
         style={{ transform: "rotate(12deg)" }}
       >
         <FilmStripTrack className="ribbon-top w-max" />
       </div>
 
-      {/* Bottom diagonal ribbon */}
+      {/* Bottom diagonal film strip */}
       <div
-        className="absolute -left-[25%] top-[82%] w-[160%] opacity-35"
+        className="absolute -left-[25%] top-[80%] w-[160%] opacity-60"
         style={{ transform: "rotate(-11deg)" }}
       >
         <FilmStripTrack className="ribbon-bottom w-max" />
       </div>
 
-      {/* Soft spotlight glow behind poster side + dark center so foreground reads cleanly */}
+      {/* Subtle vignette to keep foreground readable */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 72% 50%, rgba(245, 158, 11, 0.08) 0%, rgba(8, 8, 10, 0.55) 45%, rgba(8, 8, 10, 0.85) 100%)",
+            "radial-gradient(circle at 72% 50%, rgba(245, 158, 11, 0.06) 0%, rgba(6, 6, 8, 0.35) 50%, rgba(6, 6, 8, 0.72) 100%)",
         }}
       />
     </div>

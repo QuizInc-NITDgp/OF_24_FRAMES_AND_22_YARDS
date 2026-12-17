@@ -6,7 +6,7 @@ import { useEffect, useState, useRef } from "react";
 import { auth } from "@/lib/firebase/config";
 import { onAuthStateChanged } from "firebase/auth";
 import { createUser, getUser, saveProfile } from "@/lib/firestore/user";
-import gsap from "gsap";
+import { playClapperTimeline } from "@/lib/clapperAnim";
 
 const COUNTRY_CODES = [
   { code: "+91", flag: "🇮🇳", name: "India" },
@@ -74,19 +74,11 @@ export default function ProfilePage() {
 
   useEffect(() => {
     if (checkingAccess) return;
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.from(".clapper-top", {
-        rotate: -12,
-        transformOrigin: "left bottom",
-        duration: 0.55,
-        ease: "bounce.out",
-      })
-        .from(".profile-head", { y: 18, opacity: 0, duration: 0.55 }, "-=0.3")
-        .from(".profile-tile", { y: 18, opacity: 0, duration: 0.45, stagger: 0.07 }, "-=0.3")
+    return playClapperTimeline(rootRef, (tl) => {
+      tl.from(".profile-head", { y: 18, opacity: 0, duration: 0.5 }, "-=0.2")
+        .from(".profile-tile", { y: 18, opacity: 0, duration: 0.45, stagger: 0.07 }, "-=0.25")
         .from(".profile-cta", { y: 16, opacity: 0, duration: 0.45 }, "-=0.2");
-    }, rootRef);
-    return () => ctx.revert();
+    });
   }, [checkingAccess]);
 
   const handleSubmit = async () => {
@@ -186,9 +178,9 @@ export default function ProfilePage() {
       </header>
 
       <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 md:px-10 py-6 sm:py-8 flex flex-col justify-center min-w-0">
-        <div className="rounded-2xl overflow-hidden border border-[#f5f2eb]/15 bg-[#121215]/95 min-w-0">
+        <div className="rounded-2xl overflow-visible border border-[#f5f2eb]/15 bg-[#121215]/95 min-w-0">
           <div
-            className="clapper-top h-5 w-full"
+            className="clapper-top h-5 w-full rounded-t-2xl"
             style={{
               backgroundImage:
                 "repeating-linear-gradient(-45deg, #f5f2eb 0px, #f5f2eb 18px, #121215 18px, #121215 36px)",

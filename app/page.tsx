@@ -10,7 +10,7 @@ import {
   signInWithPopup,
 } from "firebase/auth";
 import { createUser, getUser } from "@/lib/firestore/user";
-import gsap from "gsap";
+import { playClapperTimeline } from "@/lib/clapperAnim";
 
 const POPUP_BLOCKED_MESSAGE =
   "⚠️ Popup was blocked. Please click the popup icon in your address bar and allow popups for this site, turn off your ad blocker or VPN if any, then try again.";
@@ -56,19 +56,10 @@ export default function HomePage() {
 
   useEffect(() => {
     if (checkingAuth) return;
-    const ctx = gsap.context(() => {
-      gsap
-        .timeline({ defaults: { ease: "power3.out" } })
-        .from(".clapper-top", {
-          rotate: -12,
-          transformOrigin: "left bottom",
-          duration: 0.55,
-          ease: "bounce.out",
-        })
-        .from(".hero-copy", { y: 20, opacity: 0, duration: 0.6 }, "-=0.3")
-        .from(".hero-poster", { y: 20, opacity: 0, duration: 0.6 }, "-=0.4");
-    }, rootRef);
-    return () => ctx.revert();
+    return playClapperTimeline(rootRef, (tl) => {
+      tl.from(".hero-copy", { y: 20, opacity: 0, duration: 0.55 }, "-=0.2")
+        .from(".hero-poster", { y: 20, opacity: 0, duration: 0.55 }, "-=0.35");
+    });
   }, [checkingAuth]);
 
   const handleGoogleSignIn = async () => {
@@ -132,8 +123,8 @@ export default function HomePage() {
       </header>
 
       <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 md:px-10 py-6 sm:py-8 flex flex-col justify-center min-w-0">
-        <div className="rounded-2xl overflow-hidden border border-[#f5f2eb]/15 bg-[#121215]/95 min-w-0">
-          <div className="clapper-top h-5 w-full" style={CLAPPER_STRIP} />
+        <div className="rounded-2xl overflow-visible border border-[#f5f2eb]/15 bg-[#121215]/95 min-w-0">
+          <div className="clapper-top h-5 w-full rounded-t-2xl" style={CLAPPER_STRIP} />
 
           <div className="p-5 sm:p-8 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center min-w-0">
             <div className="hero-copy lg:col-span-7 flex flex-col gap-5 text-left min-w-0">

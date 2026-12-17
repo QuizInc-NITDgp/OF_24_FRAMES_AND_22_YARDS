@@ -7,7 +7,7 @@ import { auth, db } from "@/lib/firebase/config";
 import { onAuthStateChanged } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
 import { createUser, getUser } from "@/lib/firestore/user";
-import gsap from "gsap";
+import { playClapperTimeline } from "@/lib/clapperAnim";
 
 const RULES = [
   {
@@ -76,14 +76,11 @@ export default function InstructionsPage() {
 
   useEffect(() => {
     if (checkingAccess) return;
-    const ctx = gsap.context(() => {
-      gsap.timeline({ defaults: { ease: "power3.out" } })
-        .from(".clapper-top", { rotate: -12, transformOrigin: "left bottom", duration: 0.55, ease: "bounce.out" })
-        .from(".slate-head", { y: 20, opacity: 0, duration: 0.6 }, "-=0.3")
-        .from(".rule-tile", { y: 20, opacity: 0, duration: 0.45, stagger: 0.06 }, "-=0.35")
+    return playClapperTimeline(rootRef, (tl) => {
+      tl.from(".slate-head", { y: 20, opacity: 0, duration: 0.55 }, "-=0.2")
+        .from(".rule-tile", { y: 20, opacity: 0, duration: 0.45, stagger: 0.06 }, "-=0.3")
         .from(".slate-cta", { y: 16, opacity: 0, duration: 0.5 }, "-=0.25");
-    }, rootRef);
-    return () => ctx.revert();
+    });
   }, [checkingAccess]);
 
   useEffect(() => {
@@ -168,8 +165,8 @@ export default function InstructionsPage() {
       </header>
 
       <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 md:px-10 py-6 sm:py-8 flex flex-col justify-center min-w-0">
-        <div className="rounded-2xl overflow-hidden border border-[#f5f2eb]/15 bg-[#121215]/95 min-w-0">
-          <div className="clapper-top h-5 w-full" style={CLAPPER_STRIP} />
+        <div className="rounded-2xl overflow-visible border border-[#f5f2eb]/15 bg-[#121215]/95 min-w-0">
+          <div className="clapper-top h-5 w-full rounded-t-2xl" style={CLAPPER_STRIP} />
 
           <div className="p-4 sm:p-6 md:p-8 flex flex-col gap-5 sm:gap-6 text-left min-w-0">
             <h1 className="slate-head text-2xl sm:text-5xl font-black tracking-tight text-[#f5f2eb] uppercase">

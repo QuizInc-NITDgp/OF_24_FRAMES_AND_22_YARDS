@@ -6,7 +6,7 @@ import { onAuthStateChanged, signOut } from "firebase/auth";
 import { auth } from "@/lib/firebase/config";
 import { getUser, QuizUser } from "@/lib/firestore/user";
 import { useRouter } from "next/navigation";
-import gsap from "gsap";
+import { playClapperTimeline } from "@/lib/clapperAnim";
 
 const SOCIALS = [
   {
@@ -53,19 +53,11 @@ export default function FinalPage() {
 
   useEffect(() => {
     if (loading) return;
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.from(".clapper-top", {
-        rotate: -12,
-        transformOrigin: "left bottom",
-        duration: 0.55,
-        ease: "bounce.out",
-      })
-        .from(".wrap-head", { y: 20, opacity: 0, duration: 0.6 }, "-=0.3")
-        .from(".score-tile", { y: 20, opacity: 0, duration: 0.45, stagger: 0.06 }, "-=0.35")
+    return playClapperTimeline(rootRef, (tl) => {
+      tl.from(".wrap-head", { y: 20, opacity: 0, duration: 0.55 }, "-=0.2")
+        .from(".score-tile", { y: 20, opacity: 0, duration: 0.45, stagger: 0.06 }, "-=0.3")
         .from(".wrap-footer", { y: 14, opacity: 0, duration: 0.45 }, "-=0.2");
-    }, rootRef);
-    return () => ctx.revert();
+    });
   }, [loading]);
 
   const handleSignOut = async () => {
@@ -103,9 +95,9 @@ export default function FinalPage() {
       </header>
 
       <main className="flex-1 w-full max-w-6xl mx-auto px-6 md:px-10 py-8 flex flex-col justify-center">
-        <div className="rounded-2xl overflow-hidden border border-[#f5f2eb]/15 bg-[#121215]/95">
+        <div className="rounded-2xl overflow-visible border border-[#f5f2eb]/15 bg-[#121215]/95">
           <div
-            className="clapper-top h-5 w-full"
+            className="clapper-top h-5 w-full rounded-t-2xl"
             style={{
               backgroundImage:
                 "repeating-linear-gradient(-45deg, #f5f2eb 0px, #f5f2eb 18px, #121215 18px, #121215 36px)",
