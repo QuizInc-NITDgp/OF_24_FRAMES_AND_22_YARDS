@@ -15,7 +15,7 @@ const SOCIALS = [
   },
   {
     label: "Instagram",
-    href: "https://www.instagram.com/quizincnitdgp/",
+    href: "https://www.instagram.com/quizinc.nitdgp/",
   },
   {
     label: "Facebook",
