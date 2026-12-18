@@ -294,34 +294,34 @@ export default function ProfilePage() {
               </div>
             </div>
 
-            <div className="profile-tile p-4 sm:p-5 rounded-2xl bg-[#121215] border border-[#f5f2eb]/12 min-w-0">
+            <div className="profile-tile p-4 sm:p-5 rounded-2xl bg-[#25D366]/10 border border-[#25D366]/45 min-w-0">
               <a
                 href="https://chat.whatsapp.com/GzKPpQmJYFV7ag5sAgwUqS?s=sw&p=a&mlu=1"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="wa-mobile-link items-center justify-between gap-2 text-xs font-bold text-[#f5f2eb] hover:text-[#fbbf24] transition-colors"
+                className="wa-mobile-link items-center justify-between gap-2 text-xs font-bold text-[#4ade80] hover:text-[#86efac] transition-colors"
               >
-                <span>Join our WhatsApp group</span>
-                <span className="font-mono text-[#f59e0b]">→</span>
+                <span>Join our WhatsApp group for regular event updates</span>
+                <span className="font-mono text-[#25D366] shrink-0">→</span>
               </a>
 
               <div className="wa-desktop-row">
                 <div className="text-left min-w-0">
-                  <h2 className="text-base font-black text-[#f5f2eb]">
+                  <h2 className="text-base font-black text-[#4ade80]">
                     Official QuizInc WhatsApp Group
                   </h2>
-                  <p className="text-sm text-[#d6d3cb] mt-0.5">
-                    Join for announcements, tie-breakers, and live leaderboard updates.
+                  <p className="text-sm text-[#d1fae5]/90 mt-0.5">
+                    Join our WhatsApp group for regular event updates, announcements, and tie-breakers.
                   </p>
                 </div>
                 <a
                   href="https://chat.whatsapp.com/II7I2RhLRbGLPoYbq7tsh4?s=cl&p=a&iam=2"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="self-center shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-mono text-xs font-bold tracking-[0.18em] uppercase text-[#f5f2eb] bg-[#09090b] border border-[#f5f2eb]/15 hover:border-[#f59e0b]/45 hover:text-[#fbbf24] transition-colors"
+                  className="self-center shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-mono text-xs font-bold tracking-[0.18em] uppercase text-[#052e16] bg-[#25D366] hover:bg-[#4ade80] transition-colors"
                 >
                   <span>Join Group</span>
-                  <span className="text-[#f59e0b]">→</span>
+                  <span>→</span>
                 </a>
               </div>
             </div>
