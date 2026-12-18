@@ -315,7 +315,7 @@ export default function ProfilePage() {
                   </p>
                 </div>
                 <a
-                  href="https://chat.whatsapp.com/GzKPpQmJYFV7ag5sAgwUqS?s=sw&p=a&mlu=1"
+                  href="https://chat.whatsapp.com/II7I2RhLRbGLPoYbq7tsh4?s=cl&p=a&iam=2"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="self-center shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-mono text-xs font-bold tracking-[0.18em] uppercase text-[#f5f2eb] bg-[#09090b] border border-[#f5f2eb]/15 hover:border-[#f59e0b]/45 hover:text-[#fbbf24] transition-colors"

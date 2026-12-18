@@ -148,13 +148,13 @@ export default function HomePage() {
                 <div className="py-2.5 flex items-center justify-between gap-4">
                   <span className="font-bold text-[#f59e0b]">Prelims</span>
                   <span className="text-[#f5f2eb] text-right">
-                    19 Dec 2026 on Website
+                    Sat, 19 Dec 2026 on Website
                   </span>
                 </div>
                 <div className="py-2.5 flex items-center justify-between gap-4">
                   <span className="font-bold text-[#f59e0b]">Finals</span>
                   <span className="text-[#f5f2eb] text-right">
-                    20 Dec 2026 on Google Meet
+                    Sun, 20 Dec 2026 on Google Meet
                   </span>
                 </div>
               </div>

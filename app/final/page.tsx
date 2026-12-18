@@ -11,7 +11,7 @@ import { playClapperTimeline } from "@/lib/clapperAnim";
 const SOCIALS = [
   {
     label: "WhatsApp Group",
-    href: "https://chat.whatsapp.com/GzKPpQmJYFV7ag5sAgwUqS?s=sw&p=a&mlu=1",
+    href: "https://chat.whatsapp.com/II7I2RhLRbGLPoYbq7tsh4?s=cl&p=a&iam=2",
   },
   {
     label: "Instagram",
