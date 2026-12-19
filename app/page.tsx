@@ -200,7 +200,7 @@ export default function HomePage() {
             <div className="hero-poster lg:col-span-5 flex justify-center lg:justify-end min-w-0">
               <div className="w-full max-w-sm rounded-2xl overflow-hidden border border-[#f5f2eb]/15 bg-[#09090b] p-2">
                 <Image
-                  src="/of24.webp"
+                  src="/of24new.webp"
                   alt="Of 24 Frames & 22 Yards"
                   width={480}
                   height={480}
